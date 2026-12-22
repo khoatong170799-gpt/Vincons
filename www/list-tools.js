@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   {ids:['bills'],label:'Khoản chi',fields:['date','name','amount']},
   {containers:['#teamContacts .book','#workContacts .book','#emergencyContacts .book'],anchor:'teamContacts',label:'Liên lạc',fields:['name','code']},
   {ids:['albumGrid'],label:'Album ảnh',fields:['date','name']},
-  {ids:['rollList'],label:'Điểm danh',fields:['name','code']},
+  {ids:['rollList'],anchor:'rollFilterSlot',inside:true,label:'Điểm danh',fields:['name','code']},
   {ids:['copyRoster'],label:'Sao chép nhân viên',fields:['name','code']},
   {ids:['importRows'],label:'Nhập nhân sự',fields:['name','code']},
   {ids:['pickList'],label:'Chọn người giao việc',fields:['name','code']},

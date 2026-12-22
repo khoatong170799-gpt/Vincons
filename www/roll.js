@@ -77,7 +77,7 @@ const openAttendanceCorrection=(()=>{
 })()
 
 const openQuickAttendance=(()=>{
- const dialog=$('roll'),list=$('rollList'),date=$('rollDate'),search=$('rollSearch')
+ const dialog=$('roll'),list=$('rollList'),date=$('rollDate'),search=$('rollSearch'),options=$('rollOptions')
  const links=[...$('dock').querySelectorAll('[data-page]')]
  for(const btn of links){
   btn.prepend($(btn.dataset.page).querySelector('svg').cloneNode(true))
@@ -202,7 +202,7 @@ const openQuickAttendance=(()=>{
    line.setAttribute('aria-haspopup','dialog')
    const identity=element('span','','rollIdentity')
    identity.append(element('b',person.name))
-   if(person.code)identity.append(element('small',person.code))
+   if(person.code)identity.append(element('small',person.code,'rollCode'))
    const times=element('span','','rollRecordedTimes')
    times.append(element('b',state,!start?'rollMissing':''),element('small',[start&&'Vào '+start,end&&'Ra '+end].filter(Boolean).join(' · ')))
    const next=element('span','›','rollChevron')
@@ -221,7 +221,7 @@ const openQuickAttendance=(()=>{
    const status=entry?(entry.night?'Phân ca':entry.mode===5?'Phép năm':entry.mode===1?'Nghỉ':units(duration(entry))+' công'):working?(manualEntry(day,id)?.a?'Vào '+manualEntry(day,id).a:'Đang làm'):'Chưa vào'
    const identity=element('span','','rollIdentity')
    identity.append(element('b',personId?memberLabel(person):name))
-   if(code&&!personId)identity.append(element('small',code))
+   if(code&&!personId)identity.append(element('small',code,'rollCode'))
    line.append(box,identity,element('small',status,working?'working':''))
    const ot=teamOTAt(day,id)
    if(ot)identity.append(element('small',otCaption(ot),'crewMemberOT'))
@@ -280,9 +280,20 @@ const openQuickAttendance=(()=>{
  $('rollOut').onclick=()=>{if(timeChoice&&operation!=='out')selectPlan(timeChoice,'out')}
  save.onclick=record
  $('rollClose').onclick=()=>dialog.close()
+ dialog.addEventListener('pointerdown',event=>{
+  if(options.open&&!options.contains(event.target))options.open=false
+ })
+ dialog.addEventListener('cancel',event=>{
+  if(!options.open)return
+  event.preventDefault()
+  options.open=false
+  options.querySelector('summary').focus()
+ })
+ $('imgRoll').addEventListener('click',()=>{options.open=false})
  $('rollDay').onclick=()=>{dialog.close();showTab('crew');setDay(day)}
  $('rollOvertime').onclick=()=>{
   const ids=selected().map(row=>row.person.id)
+  options.open=false
   openTeamOvertime(day,()=>draw('Đã lưu tăng ca.'),ids)
  }
  function showRecorded(value){
@@ -311,6 +322,7 @@ const openQuickAttendance=(()=>{
   }
   personId=id
   recorded=false
+  options.open=false
   dialog.toggleAttribute('data-person',!!id)
   date.max=today
   date.value=day=!id&&tab==='crew'&&daily?workDateInput.value:today

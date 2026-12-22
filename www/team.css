@@ -309,36 +309,46 @@ body main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 #rollHome span{flex:1}
 #rollHome small{margin:3px 0 0;text-align:left;color:var(--muted);font-weight:400}
 #rollHome strong{font-size:24px}
-#roll[open]{display:flex;flex-direction:column;width:min(100%,480px);height:96dvh;max-height:96dvh;padding:8px 12px 10px;overflow:hidden}
+#roll[open]{display:flex;flex-direction:column;width:min(100%,480px);max-width:100%;height:100dvh;max-height:100dvh;margin:0 auto;padding:5px 8px max(6px,env(safe-area-inset-bottom));overflow:hidden}
+#rollHeading{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:5px;position:relative;z-index:2;flex:none}
+#roll[data-person] #rollHeading{grid-template-columns:minmax(0,1fr) auto}
 #rollHeading h2{margin:0;font-size:20px}
-#rollClose{width:44px;min-height:44px;background:var(--soft)}
-#rollDate{margin:2px 0;padding:6px;font-size:13px;min-height:36px}
-#rollLinks{gap:4px}
-#rollLinks button{min-height:40px;white-space:nowrap;padding-inline:4px}
-#rollDay,#rollTools button,#rollUndo{color:var(--accent);font-size:13px}
-#rollSummary{font-size:12px;color:var(--muted);padding:2px 0;background:none;border:0}
+#rollClose{width:38px;min-height:42px;background:var(--soft)}
+#rollDate{width:116px;max-width:100%;margin:0;padding:4px;font-size:12px;min-height:42px}
+#rollOptions>summary{display:grid;place-items:center;min-height:42px;padding:0 6px;white-space:nowrap;list-style:none;cursor:pointer;color:var(--accent);font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:7px}
+#rollOptions>summary::-webkit-details-marker{display:none}
+#rollOptions[open]>summary{background:var(--selected)}
+#rollOptionsPanel{position:absolute;inset-inline-end:0;top:calc(100% + 4px);width:min(100%,340px);max-height:calc(100dvh - 58px);overflow:auto;padding:7px 9px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 26px #0004}
+#rollLinks{gap:4px;flex-wrap:wrap}
+#rollLinks button,#rollAction button{min-height:40px;white-space:nowrap;padding-inline:6px;font-size:12px}
+#rollAction{display:flex;gap:4px;margin-block:6px}
+#rollDay,#rollTools button,#rollUndo{color:var(--accent);font-size:12px}
+#rollSummary{font-size:11px;color:var(--muted);margin:0 0 6px}
 #rollViews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line)}
-#rollViews button{justify-content:center;min-height:44px;border-radius:0;border-bottom:2px solid transparent;padding:0 2px;font-size:13px;white-space:nowrap}
+#rollViews button{justify-content:center;min-height:40px;border-radius:0;border-bottom:2px solid transparent;padding:0 2px;font-size:13px;white-space:nowrap}
 #rollViews button[aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent)}
 #rollRecordedCount{font-size:11px;padding:1px 5px;background:var(--soft);border-radius:6px}
-#rollSearch{margin:6px 0 0;min-height:44px;font-size:14px}
+#rollSearch{margin:4px 0 0;padding:7px 8px;min-height:41px;font-size:14px}
 #rollTools{font-size:12px;gap:6px}
-#rollTools button{min-height:36px;padding:0 3px;white-space:nowrap}
+#rollTools button{min-height:34px;padding:0 3px;white-space:nowrap}
 #rollCount{flex:1}
 #rollList{flex:1;min-height:48px;overflow:auto;overscroll-behavior:contain}
-#rollList label,#rollList .rollRecordedRow{display:flex;align-items:center;gap:8px;min-height:44px;border-top:1px solid var(--line);padding:3px 2px}
+#rollList label,#rollList .rollRecordedRow{display:flex;align-items:center;gap:7px;min-height:38px;border-top:1px solid var(--line);padding:3px 2px}
 #rollList .rollRecordedRow{width:100%;text-align:left;border-radius:0;font-weight:400}
 #rollList label:has(:checked){background:var(--soft)}
 #rollList input{width:18px;height:18px;flex:none;accent-color:var(--primary);margin:0}
-.rollIdentity{flex:1;min-width:0;overflow-wrap:anywhere}
-#rollList b{font-size:14px}
-#rollList small{margin:0;font-size:11px}
-.rollIdentity small{text-align:left}
+.rollIdentity{display:flex;flex:1;min-width:0;flex-wrap:wrap;align-items:baseline;gap:0 6px;overflow-wrap:anywhere}
+#rollList b{font-size:13px;line-height:1.3}
+#rollList small{margin:0;font-size:11px;line-height:1.35}
+#rollList .rollCode{white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}
+#rollList .crewMemberOT{flex-basis:100%;text-align:left}
 .rollRecordedTimes{text-align:right;flex:none;font-variant-numeric:tabular-nums}
-#rollList .rollRecordedTimes b{font-size:12px}
+#rollList .rollRecordedTimes b{font-size:11px}
 .rollChevron,#rollList .working,.workStatusEdit,#rollOpenCredit{color:var(--accent)}
-#roll .listTools{margin:0 0 3px}
-#roll .listTools>summary{padding-block:4px}
+#roll .listTools{margin:6px 0 0}
+#roll .listTools>summary{padding-block:7px}
+@media(max-width:480px){#roll[open]{border-radius:0;border-inline:0}}
+@media(max-width:340px){#rollDate{width:104px}#rollOptions>summary{padding-inline:4px}}
 #rollFeedback{border-top:1px solid var(--line);font-size:12px;color:var(--muted);min-height:28px;gap:6px}
 #rollDraftNote{margin:3px 0;color:var(--muted);font-size:12px}
 #rollUndo{white-space:nowrap}
@@ -364,7 +374,6 @@ body main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 @media(max-width:359px){.crewExports svg{display:none}}
 #imgOT{margin:8px 0;width:100%;font-size:14px}
 #imgRoll{color:var(--accent);font-size:13px}
-#roll #rollDate{width:46%}
 #imagesDialog[open]{display:flex;flex-direction:column;width:min(96%,460px);max-height:94dvh;overflow:hidden;padding:16px}
 #imgScroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 2px}
 #imgTypes{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:14px;padding:4px;margin:14px 0}
@@ -452,13 +461,10 @@ body main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 #copyReset{padding:0 10px}
 @media(max-height:500px){#staffCopy[open]{overflow:auto}#staffPreview{display:none}#copyRoster{min-height:90px}}
 
-.rollStep{margin:6px 0 2px}
+.rollStep{margin:4px 0 0}
 #rollSave{width:100%;flex:none}
 #rollTimeChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-#rollTimeChoices button{padding:4px 2px;min-height:44px;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
+#rollTimeChoices button{padding:3px 2px;min-height:40px;flex-direction:column;gap:1px;line-height:1.18;font-variant-numeric:tabular-nums}
 .rollPreset{font-size:11px;font-weight:400}
-#rollAction{gap:5px;margin-top:4px;color:var(--muted);font-size:12px}
-#rollAction .row{gap:4px}
-#rollAction button{min-height:32px;padding:0 8px;font-size:12px}
 #rollTimeChoices button[aria-pressed=true],#rollAction button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
 #rollList label:has(:disabled){color:var(--muted)}

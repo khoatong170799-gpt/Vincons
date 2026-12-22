@@ -519,9 +519,26 @@ label{flex:1;font-size:14px}
 <button data-page="jobs">Ghi chú</button>
 </div>
 <dialog id="roll" aria-labelledby="rollTitle">
-<div class="split" id="rollHeading"><h2 id="rollTitle">Điểm danh</h2><button class="icon" id="rollClose" aria-label="Đóng">✕</button></div>
-<div class="split" id="rollLinks"><input type="date" id="rollDate" min="1900-01-01" aria-label="Ngày điểm danh"><button id="imgRoll">Xuất ảnh</button><button id="rollDay">Bảng công ›</button></div>
-<div id="rollSummary"></div>
+<div id="rollHeading">
+<h2 id="rollTitle">Điểm danh</h2>
+<input type="date" id="rollDate" min="1900-01-01" aria-label="Ngày điểm danh">
+<details id="rollOptions">
+<summary>Tùy chọn</summary>
+<div id="rollOptionsPanel">
+<p id="rollSummary"></p>
+<div class="row" id="rollLinks">
+<button id="imgRoll" class="secondary">Xuất ảnh</button><button id="rollDay" class="secondary">Bảng công ›</button>
+<button type="button" class="secondary" id="rollOvertime" aria-haspopup="dialog">Chấm tăng ca</button>
+</div>
+<div id="rollAction" role="group" aria-label="Đổi thao tác cho mốc giờ" hidden>
+<button class="secondary" id="rollIn" aria-pressed="false">Check-in</button>
+<button class="secondary" id="rollOut" aria-pressed="false">Check-out</button>
+</div>
+<div id="rollFilterSlot"></div>
+</div>
+</details>
+<button class="icon" id="rollClose" aria-label="Đóng">✕</button>
+</div>
 <div id="rollViews" role="group" aria-label="Danh sách điểm danh">
 <button id="rollPick" aria-pressed="true">Điểm danh nhanh</button>
 <button id="rollRecorded" aria-pressed="false">Đã điểm danh <span id="rollRecordedCount"></span></button>
@@ -530,10 +547,6 @@ label{flex:1;font-size:14px}
 <div id="rollClock" class="rollStep" role="group" aria-labelledby="rollClockTitle">
 <h3 id="rollClockTitle" class="rollVisuallyHidden">Mốc giờ của ca</h3>
 <div id="rollTimeChoices"></div>
-</div>
-<div id="rollAction" class="split" role="group" aria-label="Thao tác điểm danh" hidden>
-<div class="row"><button class="secondary" id="rollIn" aria-pressed="false">Check-in</button><button class="secondary" id="rollOut" aria-pressed="false">Check-out</button></div>
-<button type="button" class="secondary" id="rollOvertime" aria-haspopup="dialog">Chấm tăng ca</button>
 </div>
 <div class="split" id="rollTools"><b id="rollCount" aria-live="polite"></b><button id="rollSelectAll">Chọn kết quả</button></div>
 <div id="rollList"></div>

@@ -38,7 +38,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    const bottom=document.getElementById('rollList').getBoundingClientRect().bottom
    return rows.filter(row=>row.getBoundingClientRect().bottom<=bottom).length
   })
-  assert(visibleRows>=8)
+  assert(visibleRows>=12)
   await page.fill('#rollSearch','dang nv01')
   assert.equal(await page.locator('#rollList label:visible').count(),1)
   await row('Đặng An').check()
@@ -111,6 +111,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   ]),[null,'Giữ ghi chú',false])
   assert.equal(await editButton('Đỗ Dũng').count(),0)
 
+  await click('#rollOptions > summary')
   await click('#rollDay')
   await page.locator('#roster .person').filter({hasText:'Đỗ Dũng'}).click()
   assert.equal(await page.inputValue('#note'),'Giữ ghi chú')
