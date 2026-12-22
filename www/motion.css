@@ -1,0 +1,208 @@
+/* Set data-motion="off" on html to turn off motion for this app.
+   Keep wheel duration in milliseconds because Web Animations also reads it. */
+:root {
+  --motion-micro: 150ms;
+  --motion-enter: 240ms;
+  --motion-exit: 200ms;
+  --motion-emphasis: 280ms;
+  --motion-stagger: 20ms;
+  --motion-ease-quick: ease-out;
+  --motion-ease-enter: cubic-bezier(.18,.65,.32,1);
+  --motion-ease-exit: cubic-bezier(.4,0,1,1);
+  --motion-distance: 8px;
+  --motion-press: .97;
+  --motion-wheel-ms: 4200;
+  --motion-wheel-ease: cubic-bezier(.1,.72,.13,1);
+}
+
+@keyframes vcOpen {
+  from { opacity: .82; translate: 0 var(--motion-distance); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes vcRow {
+  from { opacity: .78; translate: 0 4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes vcFade {
+  from { opacity: .78; }
+  to { opacity: 1; }
+}
+
+@keyframes vcScene {
+  from { opacity: .78; scale: 1.035; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes vcLoading {
+  50% { opacity: .45; }
+}
+
+/* Focus and validation remain clear even with motion disabled. */
+:where(input, select, textarea):is(:focus-visible, :user-invalid, [aria-invalid="true"]) {
+  border-color: var(--accent);
+}
+:where(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--danger);
+}
+[data-motion-busy]::before {
+  content: "";
+  display: inline-block;
+  width: .65em;
+  aspect-ratio: 1;
+  margin-inline-end: .45em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) {
+    :where(button, summary, [role="button"], [role="switch"]) {
+      transition: scale var(--motion-micro) var(--motion-ease-quick),
+                  opacity var(--motion-micro) var(--motion-ease-quick);
+    }
+    :where(button:enabled, summary, [role="button"]:not([aria-disabled="true"])):active {
+      scale: var(--motion-press);
+    }
+
+    :where(input, select, textarea) {
+      transition: border-color var(--motion-micro) var(--motion-ease-quick);
+    }
+
+    #themeSwitch span,
+    #themeSwitch svg,
+    .expandIcon,
+    .statusDisclosureIcon,
+    .dailyOTArrow,
+    .homeShortcut svg {
+      transition: transform var(--motion-micro) var(--motion-ease-quick),
+                  opacity var(--motion-micro) var(--motion-ease-quick);
+    }
+
+    /* View changes keep their normal display, focus and scroll behavior. */
+    :is(#todayHome, #personal, #rollHome, #team, #daily, #people, #profile, #calendar,
+        #workStatus, #dispatch, #overtime, #closing, #albumPage, #directory, #tasks,
+        #wallet, #fundOverview, #ledger, .staffPanel, #idImages, #idDetails,
+        #wheelWinners, #imgSample, #myOTReport):not([hidden]) {
+      animation: vcOpen var(--motion-enter) var(--motion-ease-enter);
+    }
+    .scene::before {
+      animation: vcScene var(--motion-emphasis) var(--motion-ease-enter);
+    }
+
+    details[open] > :not(summary),
+    :is(#slots, #times, #rollClock, #rollAction, #rollFeedback):not([hidden]),
+    :is(nav, #imgTypes, .albumFilters, #idModes, #report) button[aria-pressed="true"],
+    #dock button[aria-current="page"],
+    #cardImages :is(button, img), #cardFull, .copyFeedback {
+      animation: vcFade var(--motion-enter) var(--motion-ease-enter);
+    }
+
+    /* Animate the first six visible rows only. Large lists render without a long wait. */
+    :is(#homeWorkers, #activeList, #pastList, #roster, #statusRows, #workerRows,
+        #dutyList, #otList, #proofList, #jobList, #fundList, #contributors, #bills,
+        #fundAddPeople, .book, #albumGrid, #rollList, #otPeople, #pickList,
+        #copyRoster, #importRows, #rankList, #teamOptions, #reconcileRows,
+        #days, #imgGrid, #wheelPeople, #wheelUncheckedPeople, #wheelHistory,
+        #wheelWinnerList) > :nth-child(-n+6 of :not([hidden], [data-list-filtered])) {
+      animation: vcRow var(--motion-enter) var(--motion-ease-enter) var(--row-delay, 0ms) backwards;
+      &:nth-child(2) { --row-delay: var(--motion-stagger); }
+      &:nth-child(3) { --row-delay: calc(2 * var(--motion-stagger)); }
+      &:nth-child(4) { --row-delay: calc(3 * var(--motion-stagger)); }
+      &:nth-child(5) { --row-delay: calc(4 * var(--motion-stagger)); }
+      &:nth-child(6) { --row-delay: calc(5 * var(--motion-stagger)); }
+    }
+
+    [data-motion-busy]::before {
+      animation: vcLoading 900ms ease-in-out infinite;
+    }
+
+    :is(dialog[open], :popover-open, #toast:not([hidden])) {
+      animation: vcOpen var(--motion-enter) var(--motion-ease-enter);
+    }
+    dialog[open]::backdrop {
+      animation: vcFade var(--motion-enter) var(--motion-ease-enter);
+    }
+  }
+
+  @media (hover: hover) {
+    :root:not([data-motion="off"]) {
+      :where(button:enabled, summary, [role="button"]:not([aria-disabled="true"])):hover {
+        opacity: .94;
+      }
+      .homeShortcut:hover svg { transform: rotate(-8deg); }
+      #homeWheelShortcut:hover svg { transform: rotate(18deg); }
+    }
+  }
+
+  /* Older WebViews keep instant close and use the entry animation above. */
+  @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+    :root:not([data-motion="off"]) {
+      :where(dialog, [popover], #toast) {
+        --surface-duration: var(--motion-exit);
+        --surface-ease: var(--motion-ease-exit);
+        opacity: 0;
+        translate: 0 var(--motion-distance);
+        pointer-events: none;
+        transition:
+          opacity var(--surface-duration) var(--surface-ease),
+          translate var(--surface-duration) var(--surface-ease),
+          display var(--surface-duration) allow-discrete,
+          overlay var(--surface-duration) allow-discrete;
+      }
+
+      :is(dialog[open], :popover-open, #toast:not([hidden])) {
+        --surface-duration: var(--motion-enter);
+        --surface-ease: var(--motion-ease-enter);
+        animation: none;
+        opacity: 1;
+        translate: 0 0;
+      }
+      :is(dialog[open], :popover-open) { pointer-events: auto; }
+
+      dialog::backdrop {
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity var(--motion-exit) var(--motion-ease-exit),
+          display var(--motion-exit) allow-discrete,
+          overlay var(--motion-exit) allow-discrete;
+      }
+      dialog[open]::backdrop {
+        animation: none;
+        opacity: 1;
+        pointer-events: auto;
+        transition-duration: var(--motion-enter);
+        transition-timing-function: var(--motion-ease-enter);
+      }
+
+      @starting-style {
+        :is(dialog[open], :popover-open, #toast:not([hidden])) {
+          opacity: 0;
+          translate: 0 var(--motion-distance);
+        }
+        dialog[open]::backdrop { opacity: 0; }
+      }
+    }
+  }
+}
+
+@keyframes vcAccent {
+  from { transform: scaleX(.25); opacity: .5; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes vcSelect {
+  from { transform: translateY(2px) scale(.9); opacity: .7; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .scene h2::before {
+    animation: vcAccent var(--motion-emphasis) var(--motion-ease-enter);
+  }
+  :root:not([data-motion="off"]) :is(nav button[aria-pressed=true] svg,
+    #dock button[aria-current=page] svg, #rollTimeChoices button[aria-pressed=true] strong,
+    #rollList input:checked, #otPeople input:checked) {
+    animation: vcSelect var(--motion-micro) var(--motion-ease-quick);
+  }
+}

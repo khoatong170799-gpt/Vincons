@@ -1,0 +1,72 @@
+const assert=require('node:assert/strict')
+const {chromium}=require('playwright')
+;(async()=>{
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844},colorScheme:'dark'})
+  const errors=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  page.setDefaultTimeout(15000)
+  await page.goto('http://127.0.0.1:3000')
+  assert.deepEqual(await page.evaluate(()=>[
+   hrShift('06:43:38','18:19:58'),hrShift('13:23:53','18:21:01'),hrShift('06.32.43',''),
+   hrShift('07:00:01','17:30:00'),hrWork('0,000','06:43:38','18:19:58','')
+  ]),[1,.5,null,.5,0])
+  assert.deepEqual(await page.evaluate(()=>readHrPhoto('1234567 Nhân viên mẫu 03/12/2026 4112 06:43:38 18:19:58 26.00 1,000')),[
+   {date:'2026-12-03',code:'1234567',value:1}
+  ])
+  const book=await page.evaluate(async()=>{
+   const dates=cycleDays(shownCycle)
+   localStorage.setItem(storageKey(dates[0]),JSON.stringify({mode:0,a:'07:00',b:'17:30',note:''}))
+   localStorage.setItem(storageKey(dates[1]),JSON.stringify({mode:3,a:'13:30',b:'17:30',note:''}))
+   render()
+   const workbook=new ExcelJS.Workbook()
+   const sheet=workbook.addWorksheet('Bảng công')
+   const row=(day,start,end,credit)=>sheet.addRow(['1234567','Nhân viên mẫu','',null,new Date(day+'T00:00:00Z'),'','4112',start,end,null,26,credit])
+   row(dates[0],'06:43:38','18:19:58',1)
+   row(dates[1],'13:23:53','18:21:01','0,500')
+   row(dates[2],'','','0,500')
+   row(dates[3],'06:32:43','',null)
+   row(dates[4],(6*60+45)/1440,(18*60+10)/1440,null)
+   return Array.from(new Uint8Array(await workbook.xlsx.writeBuffer()))
+  })
+  await page.click('#personalClosingFold > summary')
+  await page.click('#openReconcile')
+  await page.click('[data-scope="0"]')
+  const photo=await page.evaluate(()=>{
+   const canvas=document.createElement('canvas')
+   canvas.width=1300;canvas.height=150
+   const ctx=canvas.getContext('2d')
+   ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height)
+   ctx.fillStyle='black';ctx.font='32px Arial'
+   const dates=cycleDays(shownCycle)
+   ctx.fillText('1234567  Nguyễn Văn An  '+formatDay(dates[0])+'  4112  06:43:38  18:19:58  26.00  1,000',25,55)
+   ctx.fillText('1234567  Nguyễn Văn An  '+formatDay(dates[1])+'  4112  13:23:53  18:21:01  26.00  0,500',25,105)
+   return canvas.toDataURL().split(',')[1]
+  })
+  await page.setInputFiles('#reconcilePhotoFile',{name:'Mau.png',mimeType:'image/png',buffer:Buffer.from(photo,'base64')})
+  await page.waitForFunction(()=>document.querySelector('#reconcileStatus').textContent.includes('Đã đọc 2 ngày'),null,{timeout:60000})
+  assert.equal(await page.locator('#reconcileRows input').nth(1).inputValue(),'0.5')
+  await page.setInputFiles('#reconcileExcelFile',{name:'Mau.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from(book)})
+  await page.waitForFunction(()=>document.querySelector('#reconcileStatus').textContent.includes('Đã đọc 4 ngày'))
+  const rows=page.locator('#reconcileRows tr')
+  assert.equal(await rows.nth(0).locator('td').last().textContent(),'Khớp')
+  assert.equal(await rows.nth(1).locator('td').last().textContent(),'Khớp')
+  assert.equal(await rows.nth(2).locator('td').last().textContent(),'+0,5')
+  assert.equal(await rows.nth(3).locator('td').last().textContent(),'Thiếu số liệu')
+  assert.equal(await rows.nth(4).locator('td').last().textContent(),'+1')
+  await page.fill('#hrTotal','2,5')
+  assert((await page.innerText('#reconcileSummary')).includes('Lệch +1 công'))
+  await page.screenshot({path:'Doi-chieu-1.19.png'})
+  await page.click('#reconcileSave')
+  await page.reload()
+  await page.click('#personalClosingFold > summary')
+  await page.click('#openReconcile')
+  await page.click('[data-scope="0"]')
+  assert.equal(await page.inputValue('#hrTotal'),'2,5')
+  assert.equal(await page.evaluate(()=>duration(read(cycleDays(shownCycle)[0]))),480)
+  assert(await page.evaluate(()=>validKey(reconcileKey)))
+  assert.deepEqual(errors,[])
+  console.log('PASS')
+ }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1})

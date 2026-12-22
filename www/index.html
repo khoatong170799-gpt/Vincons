@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="theme.js"></script>
+<script src="teams.js"></script>
+<title>VINCONS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);font:15px Arial,sans-serif;color:var(--ink)}
+main{max-width:480px;margin:auto;background:var(--canvas);min-height:100dvh;padding:20px 16px}
+header,.row,.split,footer{display:flex;align-items:center;justify-content:space-between}
+header{margin:0 3px 19px;font-size:23px;font-weight:750;letter-spacing:-.8px}
+.row{justify-content:flex-start;gap:9px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button,input{font:inherit;color:inherit;border:0;min-width:0}
+button{cursor:pointer;background:none;font-weight:600;padding:0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px}
+button.icon{width:38px;border:1px solid var(--line);background:var(--card)}
+section,article{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 3px 9px #54371905}
+.hero{background:#ffebcc url(hills.svg) center bottom/100% auto no-repeat;aspect-ratio:400/175;padding:4% 5%;color:#393820}
+.hero b{font-size:13px;display:block;margin-bottom:8px}
+.hero strong{font-size:clamp(22px,6.8vw,32px);letter-spacing:-1px}
+#status{margin-top:5px;font-size:13px;display:table;background:#ffedcfeb;border-radius:6px;padding:2px 4px;margin-left:-4px}
+.actions{padding:14px;display:flex;gap:9px}
+button.primary{background:var(--primary)!important;color:white;min-height:48px;flex:1}
+.secondary{padding:0 16px;background:var(--soft)}
+article{margin-top:16px;padding:16px}
+h2{margin:0;font-size:19px;letter-spacing:-.5px}
+#jump{font-size:13px;padding:0 8px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:5px 2px}
+#week{font-size:12px;color:var(--muted);font-weight:bold;margin:17px 0 9px}
+.grid button{width:100%;max-width:43px;justify-self:center;aspect-ratio:1;min-height:0;font-weight:500;position:relative}
+.grid button:disabled{color:#babeb9;cursor:default}
+.grid .today{box-shadow:inset 0 0 0 2px var(--accent);font-weight:bold}
+.full{background:var(--primary)!important;color:white}
+.half{background:var(--warm)!important;color:var(--warn)}
+.off{background:var(--rest)!important;color:var(--gray)}
+.odd{background:var(--partial)!important;color:var(--blue)}
+footer{font-size:12px;color:var(--muted);gap:8px;flex-wrap:wrap;margin:16px 0 2px}
+i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+#summary{margin:16px 0 0;padding:14px 0;border-radius:14px;background:var(--soft);display:flex;text-align:center}
+#summary div{flex:1;font-size:12px;color:var(--muted)}
+#summary div+div{border-left:1px solid var(--line)}
+#summary b{display:block;font-size:21px;color:var(--accent);margin-bottom:4px}
+small{display:block;text-align:center;color:var(--muted);line-height:1.6;margin:15px 0 0}
+dialog{color:inherit;width:min(94%,420px);border:0;border-radius:22px;padding:20px}
+dialog::backdrop{background:#02071caa}
+p{line-height:1.55;font-size:14px}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+#options button{border:1px solid var(--line);padding:13px 2px;display:block;font-size:14px}
+#options > button:last-child{grid-column:span 2}
+#options small{margin:4px 0 0;font-weight:400}
+#options .selected{background:var(--selected);box-shadow:inset 0 0 0 1.5px var(--accent)}
+input{display:block;border:1px solid var(--line);padding:11px;width:100%;border-radius:10px;margin:6px 0 14px}
+label{flex:1;font-size:14px}
+[hidden]{display:none!important}
+#delete{color:var(--danger);padding:0 10px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#273670;color:white;padding:13px 18px;border-radius:14px;width:max-content;max-width:90%}
+@media(min-width:540px){main{margin:24px auto;min-height:0;border-radius:30px;padding:24px}}
+</style>
+<link rel="stylesheet" href="team.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="scenes.css">
+<main>
+<header><div class="row" id="brand" tabindex="0" role="button"><img class="dayLogo" src="logo-light.svg" alt="VINCONS"><img class="nightLogo" src="logo-dark.svg" alt="VINCONS"></div>
+<div class="row"><button id="themeSwitch" role="switch" aria-label="Chế độ tối" type="button"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></span></button>
+<button class="icon" aria-label="Cách tính công" onclick="info.showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0 -9v.5"/></svg></button></div></header>
+<nav aria-label="VINCONS"><button id="home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></svg>Trang chủ</button><button id="crew"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4z M8 3v4m8-4v4M4 10h16M9 15l2 2 4-4"/></svg>Chấm công đội</button><button id="staff"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a7 5 0 0 0-14 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4q6 3 0 7m1 4q4 0 4 6"/></svg>Nhân sự</button><button id="jobs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4z M7 9l1 1 2-3m3 2h4M7 15l1 1 2-3m3 2h4"/></svg>Ghi chú</button><button id="fund"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 8H3V6q0-2 2-2h13v4M3 8v10q0 2 2 2h16V8m0 4h-6v4h6"/></svg>Quỹ đội</button><button id="contacts"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="18" rx="3"/><path d="M3 7h4M3 12h4M3 17h4M10 17q3-6 7 0"/><circle cx="13.5" cy="10" r="2.4"/></svg>Liên lạc</button></nav>
+<button id="teamSwitcher" class="secondary" aria-haspopup="dialog"><span>Đội đang chọn <b id="currentTeamName"></b></span><span aria-hidden="true">⌄</span></button>
+<dialog id="manageTeams" aria-labelledby="manageTeamsTitle">
+<div class="split"><h2 id="manageTeamsTitle">Quản lý đội</h2><button class="icon" id="closeTeams" aria-label="Đóng">✕</button></div>
+<div id="teamOptions"></div>
+<button class="secondary" id="addTeam">＋ Thêm đội</button>
+<form id="teamEditor" hidden>
+<label for="teamNameInput">Tên đội</label>
+<input id="teamNameInput" required maxlength="48">
+<div class="row"><button class="secondary" id="cancelTeamEdit" type="button">Hủy</button><button class="primary" id="teamSave">Lưu</button></div>
+</form>
+<p id="teamManageStatus" role="status"></p>
+</dialog>
+<template id="membershipWarning"><span class="membershipWarning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v5m0 3v.2"/></svg>Không có trong danh sách đội</span></template>
+<section id="todayHome" aria-labelledby="todayHomeTitle">
+<div class="homeHeader scene sceneHome">
+<div class="split"><h2 id="todayHomeTitle">Trạng thái hôm nay</h2><time id="homeDate"></time></div>
+<div class="split homeActions"><p id="homeStatusCounts" role="status"><span id="homeWorkingCount"></span><span id="homeCompletedCount"></span></p><button class="secondary sceneButton" id="homeAttendance">Bảng công hôm nay ›</button></div>
+</div>
+<div class="homeShortcuts" aria-label="Lối tắt Trang chủ">
+<button id="homeFundShortcut" class="homeShortcut"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 8H3V6q0-2 2-2h13v4M3 8v10q0 2 2 2h16V8m0 4h-6v4h6"/></svg><span>Quỹ chung<strong id="homeFundBalance">—</strong></span></button>
+<button id="homeWheelShortcut" class="homeShortcut" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M4 7.5l16 9M4 16.5l16-9"/></svg><span>Minigame<strong>Vòng xoay</strong></span></button>
+<button type="button" id="homeOvertimeShortcut" class="homeShortcut" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong>Chấm tăng ca hôm nay</strong><span class="homeOvertimeArrow" aria-hidden="true">›</span></button>
+<button type="button" id="homeProductionShortcut" class="homeShortcut" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1m6 0h1m-8 4h1m6 0h1"/></svg><strong>Tính sản lượng</strong><span class="homeOvertimeArrow" aria-hidden="true">›</span></button>
+</div>
+<details id="homeStatusList" open>
+<summary id="homeStatusToggle"><strong>Danh sách làm việc</strong><span class="statusDisclosureIcon expandIcon" aria-hidden="true">⌄</span></summary>
+<div id="homeWorkers"></div>
+<p id="homeEmpty" hidden>Chưa có ai được điểm danh hôm nay.</p>
+</details>
+</section>
+<dialog id="overtimeWheel" aria-labelledby="wheelTitle">
+<div class="split"><h2 id="wheelTitle">Vòng xoay tăng ca</h2><button class="icon" id="wheelClose" aria-label="Đóng">✕</button></div>
+<div id="wheelSetup">
+<p id="wheelTeamDate"></p>
+<div id="wheelRanks" class="row" role="group" aria-label="Chọn nhanh theo cấp bậc"></div>
+<label class="row wheelExclude"><input id="wheelExcludeRecent" type="checkbox">Loại người đã tăng ca gần đây</label>
+<div class="split wheelHistoryControls"><label for="wheelHistoryDays">Lịch sử tăng ca</label><div class="row"><input type="number" id="wheelHistoryDays" aria-label="Số ngày lịch sử tăng ca" min="1" step="1" inputmode="numeric" value="7" required><span>ngày</span></div></div>
+<details class="wheelDisclosure" id="wheelCandidates">
+<summary id="wheelCount"></summary>
+<div id="wheelPeople"></div>
+</details>
+<details class="wheelDisclosure" id="wheelAddPeople">
+<summary>+ Thêm người chưa check-in</summary>
+<div id="wheelUncheckedPeople"></div>
+</details>
+<details class="wheelDisclosure">
+<summary>Lịch sử tăng ca</summary>
+<div id="wheelHistory"></div>
+</details>
+</div>
+<div id="wheelStage"><div class="wheelPointer" aria-hidden="true"></div><canvas id="wheelCanvas" width="640" height="640" aria-hidden="true"></canvas><span class="wheelHub" aria-hidden="true">✦</span></div>
+<p id="wheelResult" role="status"></p>
+<div class="row wheelActions"><button id="wheelSpin" class="primary">Quay vòng</button></div>
+<section id="wheelWinners" aria-labelledby="wheelWinnersTitle" hidden>
+<h3 id="wheelWinnersTitle">Danh sách trúng</h3>
+<div id="wheelWinnerList"></div>
+<label>Giờ kết thúc chung<input id="wheelOvertimeEnd" type="time"></label>
+<button id="wheelAssign" class="secondary">Ghi tăng ca</button>
+</section>
+</dialog>
+<section id="personal" hidden>
+<button id="meOpen" aria-label="Hồ sơ cá nhân" aria-describedby="meAlert">
+<span class="meText"><b id="meLabel">Hồ sơ cá nhân</b><small id="meDetail"></small><span id="meAlert" role="status"></span></span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15Z"/></svg>
+</button>
+<div class="hero"><b id="weekday"></b><strong id="date"></strong><div id="status"></div></div>
+<div class="actions"><button class="primary" id="quick"></button><button class="secondary" id="edit">Tùy chọn</button></div>
+</section>
+<button id="rollHome"><span><b>Điểm danh nhanh</b><small id="rollHint"></small></span><strong>›</strong></button>
+<div id="team" hidden>
+<section class="scene sceneCrew" id="crewHeading" aria-labelledby="crewTitle">
+<h2 id="crewTitle">Chấm công đội</h2>
+<div class="row crewExports">
+<button class="secondary" id="imgOpen"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 4-5 5 6"/></svg>Xuất ảnh</button>
+<button class="secondary" id="export"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10M4 15h16"/></svg>Xuất Excel</button>
+</div>
+</section>
+<article id="daily">
+<div class="split"><button id="returnCalendar">‹ Lịch tháng</button><b id="progress"></b></div>
+<b id="dayLabel" style="display:block;text-align:center;margin-bottom:10px"></b><div class="split"><button class="icon" id="backDay" aria-label="Ngày trước">‹</button><input type="date" id="workDate" aria-label="Ngày chấm công"><button class="icon" id="nextDay" aria-label="Ngày sau">›</button></div>
+
+<progress id="bar"></progress>
+<div id="headcount"></div>
+<details id="dailyOT">
+<summary><strong>Tăng ca</strong><span id="dailyOTSummary"></span><span class="dailyOTArrow" aria-hidden="true">⌄</span></summary>
+</details>
+<div id="crewSearch"></div>
+<label class="split" id="crewAbsentToggle"><span>Hiện người chưa chấm hoặc nghỉ</span><input id="crewShowAbsent" type="checkbox" role="switch" checked></label>
+<div id="roster"></div>
+<p id="crewRosterEmpty" hidden>Không có nhân viên phù hợp với bộ lọc.</p>
+<button id="imgDay" class="secondary">Xuất ảnh</button>
+<div id="assignment"><label for="dayMemo">Ghi chú công việc của đội</label>
+<textarea id="dayMemo" maxlength="2000" rows="4" placeholder="3 người hỗ trợ P1&#10;5 người làm việc tại P2"></textarea>
+<small id="memoStatus" role="status"></small></div>
+</article>
+</div>
+<div id="people" hidden>
+<div class="split scene sceneStaff"><h2>Nhân sự</h2><div class="row"><button id="manageRanks" class="sceneButton" aria-label="Quản lý cấp bậc">Cấp bậc</button><button id="add" class="secondary sceneButton">＋ Thêm người</button></div></div>
+<div id="staffTools"><button id="importStaff" class="secondary"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Nhập từ ảnh hoặc Excel</button>
+<button id="copyStaff" class="secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>Sao chép mã NV</button></div>
+<div id="staffSearch"></div><article id="activeSection"><div class="split staffHeading"><b id="activeTitle"></b><button id="needInfo" aria-pressed="false"></button></div><div id="activeList"></div></article>
+<article id="past"><b>Đã rời đội</b><div id="pastList"></div></article>
+</div>
+<div id="profile" hidden>
+<button id="backList">‹ Danh sách nhân sự</button>
+<section class="profile"><h2 id="personName"></h2><p id="personInfo"></p><p class="needs" id="profileNeeds" hidden></p><div class="row"><button id="rename" class="secondary">Sửa hồ sơ</button><button id="leave"></button></div><button id="purge" class="remove" hidden>Xóa vĩnh viễn</button></section>
+</div>
+<article id="calendar">
+<div class="split"><h2 id="month"></h2><div class="row"><button id="jump">Hôm nay</button><button class="icon" id="prev" aria-label="Tháng trước">‹</button><button class="icon" id="next" aria-label="Tháng sau">›</button></div></div>
+<small id="calendarLabel">Theo tháng dương lịch</small>
+<div id="summary"></div><p id="teamHint" hidden>Chọn ngày để chấm công cho từng người.</p>
+<div id="week" class="grid"></div><div id="days" class="grid"></div>
+<footer id="personalKey"><span id="otLegend"><i style="background:#ed882e;border-radius:50%"></i>Tăng ca</span><span><i class="full"></i>Đủ công</span><span><i class="half"></i>Nửa công</span><span><i class="odd"></i>Giờ lẻ</span><span><i class="off"></i>Không công</span><span><i class="annual"></i>Phép năm</span></footer>
+<footer id="teamKey" hidden><span><i class="teamOTDot"></i>Có tăng ca</span><span><i class="full"></i>Đã chấm đủ</span><span><i class="half"></i>Chấm một phần</span><span><i class="off"></i>Chưa chấm</span></footer>
+</article>
+<article id="workStatus" hidden>
+<details id="workStatusDisclosure">
+<summary id="workStatusToggle">
+<span><strong>Trạng thái làm việc</strong><small id="statusCounts"></small></span>
+<span class="statusDisclosureIcon" aria-hidden="true">⌄</span>
+</summary>
+<div id="workStatusBody">
+<div class="split"><label for="statusDate">Ngày điểm danh</label><button class="secondary" id="statusOpenDay">Bảng công ›</button></div>
+<input type="date" id="statusDate">
+<div class="statusTable"><table>
+<thead><tr><th scope="col">Nhân viên</th><th scope="col">Giờ vào</th><th scope="col">Giờ ra</th></tr></thead>
+<tbody id="statusRows"></tbody>
+</table></div>
+<p id="statusEmpty" hidden>Chưa có người được ghi công hoặc điểm danh ngày này.</p>
+</div>
+</details>
+</article>
+<article id="dispatch" hidden>
+<div class="split"><h2>Giao việc</h2><button id="addDuty" class="secondary">Thêm</button></div>
+<p id="dutyPeriod"></p>
+<div id="dutySearch"></div><div id="dutyList"></div>
+</article>
+<details class="personalFold" id="personalOTFold" hidden>
+<summary><strong>Tăng ca cá nhân</strong><span id="personalOTSummary"></span><span class="dailyOTArrow" aria-hidden="true">⌄</span></summary>
+</details>
+<div id="otHome" hidden></div>
+<article id="overtime" hidden>
+<div class="split"><h2 id="otTitle">Tăng ca</h2><button id="addOT" class="secondary">Thêm</button></div>
+<div class="split otDate" id="otDateControls"><button id="prevOT" class="icon" aria-label="Ngày tăng ca trước">‹</button><input type="date" id="otDate" aria-label="Ngày tăng ca" min="1900-01-01" max="9999-12-30"><button id="nextOT" class="icon" aria-label="Ngày tăng ca sau">›</button></div>
+<div id="otStats"></div><button class="secondary" id="imgOT">Xuất ảnh tăng ca</button>
+<div class="split" id="proofHeader"><b id="proofCount">Ảnh đối chiếu</b><button class="secondary" id="addProof">Nhập hình ảnh</button></div>
+<input type="file" accept="image/*" multiple hidden id="proofFiles">
+<div id="proofList"></div>
+<div id="otList"></div>
+<small>Phân ca đến 02:00 sáng được tính 1 công ngày hôm sau. Giờ tăng ca thường được cộng riêng.</small>
+</article>
+<dialog id="personalOTDialog" aria-labelledby="personalOTTitle">
+<form id="personalOTForm">
+<div class="split"><h2 id="personalOTTitle">Ghi tăng ca cá nhân</h2><button class="icon" id="personalOTCancel" type="button" aria-label="Đóng">✕</button></div>
+<label for="personalOTDay">Ngày tăng ca<input type="date" id="personalOTDay" required></label>
+<div class="row">
+<label for="personalOTStart">Bắt đầu<input type="time" id="personalOTStart" required></label>
+<label for="personalOTEnd">Kết thúc<input type="time" id="personalOTEnd" required></label>
+</div>
+<p id="personalOTInfo" role="status"></p>
+<button class="primary" id="personalOTSave">Lưu tăng ca</button>
+</form>
+</dialog>
+<details class="personalFold" id="personalClosingFold" hidden>
+<summary><strong>Chốt công</strong><span id="personalClosingSummary"></span><span class="dailyOTArrow" aria-hidden="true">⌄</span></summary>
+</details>
+<div id="closingHome" hidden></div>
+<article id="closing" hidden>
+<div class="split"><h2 id="closingTitle"></h2><button id="switchCycle" class="secondary"></button></div>
+<div id="closingRows"></div><button class="secondary" id="openReconcile" hidden>Đối chiếu công</button><div id="myOTReport" hidden></div>
+<p id="leaveInfo"></p>
+<details id="breakdown"><summary>Chi tiết từng người</summary><div id="closingSearch"></div><div id="workerRows"></div></details>
+</article>
+<div id="albumPage" hidden>
+<div class="split"><h2>Album ảnh</h2><button id="hideAlbum">Đóng ✕</button></div>
+<div class="row albumActions"><button class="primary" id="albumAdd">＋ Nhập ảnh</button><button id="albumCheck" class="secondary">Kiểm tra ảnh</button></div>
+<input id="albumFiles" type="file" accept="image/*" multiple hidden>
+<input id="albumTrial" type="file" accept="image/*" hidden>
+<div id="albumStatus" role="status"></div>
+<div class="row albumFilters"><button id="unused">Chưa sử dụng</button><button id="used">Đã sử dụng</button></div>
+<div id="albumGrid"></div>
+<p id="albumEmpty"></p>
+<small>Ảnh chỉ lưu trên máy, tách khỏi bản sao lưu sổ công. Hãy tải ảnh cần giữ trước khi gỡ ứng dụng hoặc xóa dữ liệu. Album ẩn không có mật khẩu.</small>
+</div>
+<dialog id="albumView"><div class="split"><h2 id="albumViewTitle"></h2><button class="cancel">Đóng ✕</button></div>
+<div id="albumZoom"><img id="albumFull" alt="Ảnh đã lưu"></div>
+<p id="albumName"></p><div id="albumMark"></div>
+<div class="row"><button class="remove" id="albumDelete">Xóa ảnh</button><button class="primary" id="albumDownload">Lưu ảnh gốc</button></div>
+</dialog>
+<div id="directory" hidden>
+<div class="scene sceneContacts"><h2>Liên lạc</h2></div>
+<div class="employeeSearch"><input type="search" id="contactQuery" placeholder="Tìm tên, mã, số điện thoại, ghi chú" aria-label="Tìm liên lạc"><button id="clearContact" aria-label="Xóa tìm kiếm" hidden>×</button></div>
+<p id="noContact" hidden>Không tìm thấy liên hệ phù hợp.</p>
+<details id="teamContacts" open><summary>Liên lạc đội <span></span></summary><div class="book"></div></details>
+<details id="workContacts"><summary>Liên lạc công việc <span></span></summary><button class="secondary" id="addWork">＋ Thêm liên hệ</button><div class="book"></div></details>
+<details id="emergencyContacts"><summary>Liên lạc khẩn cấp <span></span></summary><button class="secondary" id="addEmergency">＋ Thêm số khẩn cấp</button><div class="book"></div></details>
+</div>
+<div id="tasks" hidden>
+<div class="split scene sceneNotes"><h2>Ghi chú</h2><button id="addJob" class="secondary sceneButton">＋ Thêm</button></div>
+<div id="jobList"></div>
+</div>
+<div id="wallet" hidden>
+<div id="fundOverview">
+<div class="split"><h2>Quỹ đội</h2><button id="newRound" class="secondary">Tạo quỹ</button></div>
+<section class="scene sceneFund" id="balanceCard"><span>Số dư quỹ chung của đội</span><strong id="balance">—</strong><div class="split"><span id="allIncome"></span><span id="allSpent"></span></div></section>
+<div id="fundEmpty"></div><div id="fundList"></div></div>
+<div id="ledger" hidden>
+<div class="split"><button id="allFunds">‹ Danh sách quỹ</button><button class="secondary" id="fundPNG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>Xuất ảnh</button></div>
+<div class="split fundRoundHeading"><h2 id="roundHeading"></h2><div class="row"><button id="editRound">Sửa quỹ</button><button id="deleteRound" class="remove" hidden>Xóa quỹ</button></div></div>
+<div id="roundInfo">
+<div class="split"><b id="scopeLabel"></b><span id="debts"></span></div>
+<div class="split"><span>Ngày thu quỹ</span><b id="collectionLabel"></b></div>
+<div class="split" id="openingLine"><span>Dư từ các đợt trước</span><b id="opening"></b></div>
+<div class="split"><span id="availableLabel"></span><b id="available"></b></div>
+</div>
+<small id="lateHint">Chọn lại đợt cũ để tích người đóng muộn.</small>
+<article><div class="split"><h2>Đóng quỹ</h2><b id="paidCount"></b></div>
+<div class="split" id="fundRosterTools"><p id="rate"></p><button id="include" class="secondary">＋ Thêm người</button></div>
+<div id="fundSearch"></div><div id="contributors"></div>
+<div id="fundKeptPayments" hidden></div>
+<div class="split subtotal"><span>Thu trong đợt</span><b id="received"></b></div></article>
+<article><div class="split"><h2>Hóa đơn</h2><button class="secondary" id="addBill">＋ Thêm chi</button></div>
+<div id="bills"></div>
+<div class="split subtotal"><span>Chi trong đợt</span><b id="spent"></b></div>
+<div class="split remainder"><b id="roundLabel"></b><b id="remaining"></b></div>
+</article></div><small>Quỹ và ảnh chỉ lưu trên thiết bị. Hãy sao lưu trước khi xóa dữ liệu.</small>
+</div>
+<small id="shiftNote">Ca sáng 07:00 – 11:00　·　Ca chiều 13:30 – 17:30</small>
+</main>
+<dialog id="info"><h2>VINCONS</h2>
+<div class="row" style="margin:14px 0"><button class="secondary" id="backup">Sao lưu</button><button class="secondary" id="restore">Nhập sổ</button></div>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden><p role="status" id="fileStatus"></p>
+<h2>Cách tính công</h2><p>Buổi sáng 07:00 – 11:00 và buổi chiều 13:30 – 17:30. Mỗi buổi 4 giờ bằng ½ công.</p><p>Khi nhập giờ lẻ, sổ chỉ cộng thời gian nằm trong hai buổi trên. Giờ nghỉ trưa và tăng ca không tính vào công.</p><p>Chạm ngày trên lịch để ghi bù hoặc sửa. Ngày trống là ngày chưa ghi. Nghỉ phép năm được thống kê riêng theo tháng. Cả phép năm và nghỉ không công đều không cộng vào giờ làm thực tế.</p><p>Dữ liệu lưu trên thiết bị. Tệp sao lưu có thông tin cá nhân và ảnh, hãy giữ riêng tư. Chỉ nhập bản sao của bạn vào sổ trống.</p><div class="row"><button class="primary" onclick="info.close()">Đã hiểu</button></div></dialog>
+<dialog id="editor"><form id="record"><div class="split"><h2 id="title"></h2><button type="button" class="icon" onclick="editor.close()" aria-label="Đóng">✕</button></div>
+<div id="options">
+<button type="button" data-mode="0">Làm 1 công<small>07:00 – 17:30</small></button>
+<button type="button" id="halfDay">Làm nửa công<small>Chọn khung giờ</small></button>
+<div id="slots" hidden><button type="button" data-mode="2">Buổi sáng<small>07:00 – 11:00</small></button><button type="button" data-mode="3">Buổi chiều<small>13:30 – 17:30</small></button></div>
+<button type="button" data-mode="1">Nghỉ không công</button>
+<button type="button" data-mode="5">Nghỉ phép năm</button>
+<button type="button" data-mode="4">Nhập giờ lẻ</button></div>
+<div class="row" id="times"><label>Giờ vào<input type="time" id="start" required></label><label>Giờ ra<input type="time" id="end" required></label></div>
+<label>Ghi chú<input id="note" maxlength="300" placeholder="Thêm ghi chú nếu cần"></label>
+<p id="result"></p><div class="row"><button type="button" id="delete">Xóa</button><button class="primary" id="save">Lưu công</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<dialog id="contactDialog"><form id="contactForm">
+<h2 id="contactTitle"></h2>
+<label id="nameLabel" for="contactName">Họ và tên</label><input id="contactName" maxlength="80" required>
+<label>Số điện thoại<input id="contactPhone" type="tel" maxlength="32" required></label>
+<label>Phòng ban hoặc vị trí<input id="contactUnit" maxlength="100"></label>
+<label>Ghi chú<textarea id="contactNote" rows="3" maxlength="1000"></textarea></label>
+<div class="row"><button type="button" class="cancel">Hủy</button><button class="primary">Lưu liên hệ</button></div>
+</form></dialog>
+<dialog id="contactOptions" aria-labelledby="contactOptionsTitle">
+<div class="split"><h2 id="contactOptionsTitle"></h2><button type="button" class="icon cancel" aria-label="Đóng">✕</button></div>
+<p id="contactOptionsNote" hidden></p>
+<div class="row contactOptionButtons"><button type="button" class="secondary" id="contactOptionsEdit">Sửa</button><button type="button" class="secondary remove" id="contactOptionsDelete">Xóa</button></div>
+</dialog>
+<dialog id="copyDialog"><h2>Sao chép số điện thoại</h2><p>Trình duyệt chưa cho phép sao chép tự động. Nhấn giữ số bên dưới rồi chọn Sao chép.</p><input id="manualPhone" aria-label="Số cần sao chép" readonly><button class="cancel">Đóng</button></dialog>
+<dialog id="proofView">
+<div class="split"><b id="proofDate"></b><button class="cancel">Đóng ✕</button></div>
+<div id="proofZoom"><img id="proofImage" alt="Ảnh đối chiếu tăng ca"></div>
+<p id="proofName"></p>
+<div class="row"><button id="deleteProof" class="remove">Xóa ảnh</button><button class="primary" id="saveProof">Lưu ảnh gốc</button></div>
+</dialog>
+<dialog id="otPicker"><form id="otForm">
+<div class="split"><h2>Ghi tăng ca đội</h2><button type="button" class="cancel" aria-label="Đóng">✕</button></div>
+<p id="otHint"></p>
+<label>Giờ kết thúc chung<input id="otSharedEnd" type="time"></label>
+<button type="button" id="otFinishGroup" class="secondary" hidden></button>
+<p id="otGroupStatus" role="status"></p>
+<div id="otSearch"></div><div id="otPeople"></div>
+<div class="row"><button type="button" class="cancel">Hủy</button><button class="primary" id="otSave">Thêm</button></div>
+</form></dialog>
+<dialog id="dutyDialog"><form id="dutyForm">
+<div class="split"><h2 id="dutyTitle">Giao việc</h2><button type="button" class="cancel" aria-label="Đóng">✕</button></div>
+<input aria-label="Ngày làm việc" id="dutyDate" type="date" required>
+<label>Công việc và địa điểm<textarea id="activity" maxlength="1500" rows="3" required placeholder="Ví dụ Lắp đường ống ở P1, tầng 2"></textarea></label>
+<div class="split"><b id="picked"></b><button id="findWorker" type="button">Tìm người</button></div>
+<div id="pickSearch" hidden></div><div id="pickList"></div>
+<div class="row"><button type="button" class="cancel">Hủy</button><button class="primary">Lưu giao việc</button></div>
+</form></dialog>
+<dialog id="rankDialog">
+<div class="split"><h2>Quản lý cấp bậc</h2><button class="cancel" aria-label="Đóng">✕</button></div>
+<form id="rankForm"><label>Cấp bậc mới<input id="newRank" required maxlength="40" placeholder="Ví dụ Thợ bậc 1"></label><button class="primary">＋ Thêm</button></form>
+<div id="rankList"></div></dialog>
+<dialog id="purgeDialog"><h2>Xóa vĩnh viễn?</h2><p id="purgeText"></p><p>Chỉ giữ số tiền đã đóng theo từng đợt, không lưu tên trong quỹ. Không thể hoàn tác.</p><div class="row"><button class="cancel">Hủy</button><button id="confirmPurge">Xóa vĩnh viễn</button></div></dialog>
+<dialog id="member"><form id="memberForm"><h2 id="memberTitle"></h2><p><label>Họ và tên<input required maxlength="60" id="memberName" autocomplete="off" placeholder="Ví dụ Nguyễn Văn An"></label></p>
+<label>Mã số nhân viên<input id="code" maxlength="24" placeholder="Ví dụ NV001"></label>
+<label>Cấp bậc<select id="rank"></select></label>
+<div class="row"><label style="flex:1.6">Mức lương (đ)<input id="salary" type="number" min="0" max="999999999999" step="1" inputmode="numeric" placeholder="Chưa nhập"></label>
+<label>Tính theo<select id="basis"><option>Ngày</option><option>Tháng</option><option>Giờ</option></select></label></div>
+<label>Số điện thoại<input id="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="Ví dụ 0912 345 678"></label><div id="idActions" class="row"><button type="button" id="idView" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16q3-5 6 0M14 10h5m-5 4h4"/></svg>Xem CCCD</button><button type="button" class="secondary" id="idOpen">Nhập CCCD</button></div><div class="row"><button type="button" class="secondary" onclick="this.closest('dialog').close()">Hủy</button><button class="primary">Lưu</button></div></form></dialog>
+<dialog id="report"><h2>Xuất bảng công đội</h2><p>Chọn một ngày trong tuần hoặc tháng cần xuất.</p><input type="date" id="reference" aria-label="Ngày trong kỳ"><div class="row"><button class="secondary" id="weekly">Tuần</button><button class="secondary" id="monthly">Tháng</button></div><p id="period"></p><p>1 = cả ngày · S = sáng · C = chiều · K = nghỉ không công · P = phép năm<br>Giờ lẻ ghi theo giờ và phút. Ô trống là chưa chấm.</p><div class="row"><button class="secondary" onclick="this.closest('dialog').close()">Hủy</button><button class="primary" id="download">Tải Excel</button></div></dialog>
+<script src="vendor/dist/exceljs.min.js"></script>
+<dialog id="jobDialog"><form id="jobForm">
+<h2>Ghi chú</h2>
+<label>Tiêu đề<input id="jobName" required maxlength="120" placeholder="Ví dụ Kiểm tra cuối ca"></label>
+<label class="check"><input type="checkbox" id="noDate"><span>Không đặt ngày</span></label>
+<label id="dateField">Ngày<input id="jobDate" type="date" required></label>
+<label>Ghi chú<textarea id="memo" rows="3" placeholder="Nội dung cần nhớ"></textarea></label>
+<label>Danh sách việc cần làm<textarea id="lines" rows="3" placeholder="Mỗi dòng là một việc"></textarea></label>
+<label>Ảnh đính kèm<input type="file" accept="image/*" multiple id="noteFiles"></label>
+<div class="noteImages" id="draftImages"></div>
+<div class="row"><button type="button" class="cancel">Hủy</button><button class="primary" id="saveNote">Lưu ghi chú</button></div></form></dialog>
+<dialog id="notePicture"><button class="cancel">Đóng ✕</button><img alt="Ảnh đính kèm" id="largePhoto"></dialog>
+<dialog id="noteCopy"><h2>Sao chép ghi chú</h2><p>Nhấn giữ phần văn bản bên dưới rồi chọn Sao chép.</p><textarea readonly id="copyText" rows="8"></textarea><button class="cancel">Đóng</button></dialog>
+<dialog id="roundDialog"><form id="roundForm">
+<h2 id="roundTitle"></h2>
+<label>Tên quỹ hoặc đợt<input id="roundName" maxlength="70" placeholder="Ví dụ Quỹ xăng xe lấy cơm"></label>
+<label>Ngày thu quỹ<input id="collectionDate" type="date"></label>
+<label class="check"><input type="checkbox" id="inCommon"><b>Tính vào quỹ chung của đội</b></label>
+<p id="scopeHint"></p>
+<label>Mức đóng mỗi người (đ)<input id="amount" type="number" required min="1" max="999999999999" step="1" inputmode="numeric" placeholder="Ví dụ 100000"></label>
+<div id="fundCreateRoster">
+<label for="fundRosterMode">Người đóng quỹ</label>
+<select id="fundRosterMode"></select>
+<p id="fundOwnerHint"></p>
+<div id="fundCreatePeople" hidden></div>
+</div>
+<p id="estimate"></p>
+<div class="row"><button type="button" class="cancel">Hủy</button><button class="primary">Lưu đợt</button></div></form></dialog>
+<dialog id="fundAddDialog" aria-labelledby="fundAddTitle">
+<form id="fundAddForm">
+<div class="split"><h2 id="fundAddTitle">Thêm người đóng quỹ</h2><button type="button" class="icon cancel" aria-label="Đóng">✕</button></div>
+<p id="fundAddHint"></p>
+<div id="fundAddSearch"></div><div id="fundAddPeople"></div>
+<button class="primary" id="fundAddSave" disabled>Thêm người</button>
+</form>
+</dialog>
+<dialog id="fundRemoveDialog" aria-labelledby="fundRemoveTitle">
+<form id="fundRemoveForm">
+<div class="split"><h2 id="fundRemoveTitle">Xóa khỏi danh sách đóng quỹ?</h2><button type="button" class="icon cancel" aria-label="Đóng">✕</button></div>
+<p id="fundRemoveHint"></p>
+<fieldset id="fundRemovePayment" hidden><legend>Khoản tiền đã đóng</legend>
+<label class="check"><input type="radio" name="fundRemoveChoice" value="keep">Giữ lại trong quỹ</label>
+<label class="check"><input type="radio" name="fundRemoveChoice" value="subtract">Trừ khỏi số dư quỹ</label>
+</fieldset>
+<div class="row"><button type="button" class="secondary cancel">Hủy</button><button class="primary" id="fundRemoveSave">Xác nhận xóa</button></div>
+</form>
+</dialog>
+<dialog id="billDialog"><form id="billForm">
+<h2 id="billTitle">Thêm khoản chi</h2>
+<label>Ảnh hóa đơn<input type="file" accept="image/*" id="photo"></label>
+<a id="fullImage" target="_blank" rel="noopener" hidden><img id="preview" alt="Xem ảnh hóa đơn kích thước gốc"></a>
+<label>Nội dung chi<input id="purpose" maxlength="120" placeholder="Ví dụ Mua nước uống"></label>
+<label>Số tiền đã chi (đ)<input type="number" id="cost" required min="1" max="999999999999" step="1" inputmode="numeric"></label>
+<label>Ngày chi<input type="date" id="paidDate" required></label>
+<p id="after"></p>
+<div class="row"><button type="button" class="cancel">Hủy</button><button class="primary">Lưu chi</button></div></form></dialog>
+<script src="list-tools.js"></script>
+<script src="app.js"></script>
+<script src="work-status.js"></script>
+<script src="display-values.js"></script>
+<script src="extras.js"></script>
+<script src="fund-report.js"></script>
+<script src="notes.js"></script>
+<script src="personnel.js"></script>
+<script src="closing.js"></script>
+<script src="search.js"></script>
+<script src="dispatch.js"></script>
+<script src="contacts.js"></script>
+<script src="today-home.js"></script>
+<script src="proofs.js"></script>
+<script src="overtime.js"></script>
+<script src="overtime-wheel.js"></script>
+<script src="album.js"></script>
+<script src="team.js"></script>
+<script src="report.js"></script>
+<script src="files.js"></script>
+<dialog id="staffImport">
+<div class="split"><h2 id="importTitle">Nhập nhân sự</h2><button id="cancelImport" aria-label="Đóng">✕</button></div>
+<div id="importPick">
+<p>Chọn bảng có cột mã nhân viên và họ tên. Bạn sẽ được kiểm tra từng dòng trước khi thêm.</p>
+<button class="secondary" id="chooseSheet">Chọn Excel (.xlsx)</button>
+<button class="secondary" id="choosePhoto">Chọn hình ảnh</button>
+<small>Ảnh rõ nét, chụp thẳng và cắt sát hai cột sẽ dễ đọc hơn. Ảnh được xử lý trên máy.</small>
+<input hidden type="file" id="sheetInput" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+<input hidden type="file" id="photoInput" accept="image/*">
+</div>
+<p id="importStatus" role="status"></p>
+<div id="importColumns" hidden><b>Họ tên</b><b>Mã NV</b></div>
+<div id="importRows"></div>
+<div id="importActions" hidden><button id="extraRow" class="secondary">＋ Dòng</button><button id="saveImport" class="primary">Xác nhận</button></div>
+</dialog>
+<script src="import.js"></script>
+<dialog id="identity" aria-labelledby="idTitle">
+<form id="identityForm" autocomplete="off">
+<div class="split"><h2 id="idTitle">Nhập CCCD</h2><button type="button" id="idCancel" aria-label="Đóng">✕</button></div>
+<p id="idPerson"></p>
+<div class="row" id="idModes">
+<button type="button" id="idPhotos">Nhập hình ảnh</button>
+<button type="button" id="idManual">Nhập thủ công</button>
+</div>
+<div id="idImages" hidden>
+<p>Chọn ảnh thẻ nằm ngang, chụp thẳng và cắt sát bốn cạnh. Ảnh được lưu trên máy cùng hồ sơ, không nằm trong bản sao lưu. Ảnh mới thay cho mặt thẻ tương ứng. Các ô đã điền được giữ nguyên.</p>
+<div class="row">
+<div class="idImageSide"><button type="button" id="idFront"><img hidden alt="">Mặt trước</button><button type="button" class="secondary zoomCard" hidden aria-label="Xem lớn mặt trước">Xem lớn</button></div>
+<div class="idImageSide"><button type="button" id="idBack"><img hidden alt="">Mặt sau</button><button type="button" class="secondary zoomCard" hidden aria-label="Xem lớn mặt sau">Xem lớn</button></div>
+</div>
+<input id="frontFile" type="file" accept="image/*" hidden>
+<input id="backFile" type="file" accept="image/*" hidden>
+<p id="idProgress" role="status"></p>
+</div>
+<div id="idDetails" hidden>
+<p id="idWarning" role="alert"></p>
+<button type="button" id="idSuggest" class="secondary" hidden></button>
+<label>Số định danh cá nhân<input name="number" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" title="Nhập đủ 12 chữ số"></label>
+<label>Họ, chữ đệm và tên<input name="fullName" maxlength="100"></label>
+<label>Ngày, tháng, năm sinh<input name="birth" type="date"></label>
+<div class="row"><label>Giới tính<input name="sex" maxlength="20"></label><label>Quốc tịch<input name="nationality" maxlength="60"></label></div>
+<label>Nơi cư trú<textarea name="residence" rows="2" maxlength="350"></textarea></label>
+<label>Nơi đăng ký khai sinh<textarea name="birthplace" rows="2" maxlength="350"></textarea></label>
+<label>Ngày, tháng, năm cấp<input name="issued" type="date"></label>
+<label>Ngày, tháng, năm hết hạn<input name="expiry" type="date"></label>
+<label>Nơi cấp<input name="issuer" maxlength="150"></label>
+<p>Kiểm tra thông tin trước khi áp dụng. Bấm Lưu ở hồ sơ để hoàn tất.</p>
+<div class="row"><button type="button" id="idClear">Xóa thông tin</button><button id="idApply" class="primary">Áp dụng</button></div>
+</div>
+</form>
+</dialog>
+<dialog id="cardViewer"><div class="split"><h2 id="cardSide"></h2><button class="icon" aria-label="Đóng" onclick="this.closest('dialog').close()">✕</button></div><div class="row" id="cardZoom"><button id="zoomOut" aria-label="Thu nhỏ">−</button><output id="zoomLevel">100%</output><button id="zoomIn" aria-label="Phóng to">+</button></div><div id="cardViewport"><img id="cardFull" alt="Ảnh CCCD"></div></dialog>
+<dialog id="idSummary" aria-labelledby="idSummaryTitle">
+<div class="split"><h2 id="idSummaryTitle">Thông tin CCCD</h2><button id="idViewClose" class="icon" aria-label="Đóng">✕</button></div>
+<small id="idTapHint">Chạm vào từng dòng để sao chép.</small>
+<div id="cardImages"></div><dl id="idData"></dl>
+<button id="idViewEdit" class="secondary">Chỉnh sửa CCCD</button>
+</dialog>
+<dialog id="staffCopy" aria-labelledby="staffCopyTitle">
+<div class="split"><h2 id="staffCopyTitle">Sao chép mã nhân viên</h2><button class="icon" id="staffCopyClose" aria-label="Đóng">✕</button></div>
+<div id="copySearch"></div>
+<div class="split"><b id="copyCount"></b><button id="copySelect">Chọn tất cả</button></div>
+<div id="copyRoster"></div>
+<div id="staffPreview" hidden><label for="staffLines">Nội dung sao chép</label><textarea id="staffLines" rows="2" readonly></textarea></div>
+<div class="row"><button id="copyReset">Bỏ chọn</button><button class="primary" id="copyStaffNow">Sao chép</button></div>
+</dialog>
+<script src="staff-copy.js"></script>
+<script src="ocr/jsQR.js"></script>
+<script src="card-images.js"></script>
+<script src="identity.js"></script>
+<div id="dock" role="navigation" aria-label="Thanh công cụ">
+<button data-page="home">Trang chủ</button>
+<button data-page="crew">Công đội</button>
+<button id="rollQuick" aria-label="Điểm danh nhanh"><span><svg viewBox="0 0 24 24"><path d="M3 7V5q0-2 2-2h2m10 0h2q2 0 2 2v2m0 10v2q0 2-2 2h-2M7 21H5q-2 0-2-2v-2M7 12l3 3 7-7"/></svg></span>Điểm danh</button>
+<button data-page="staff">Nhân sự</button>
+<button data-page="jobs">Ghi chú</button>
+</div>
+<dialog id="roll" aria-labelledby="rollTitle">
+<div class="split scene sceneCrew"><h2 id="rollTitle">Điểm danh nhanh</h2><button class="sceneButton" id="rollClose" aria-label="Đóng">✕</button></div>
+<div class="split" id="rollLinks"><input type="date" id="rollDate" min="1900-01-01" aria-label="Ngày điểm danh"><button id="imgRoll">Xuất ảnh</button><button id="rollDay">Bảng công ›</button></div>
+<div id="rollSummary"></div>
+<div id="rollClock" class="rollStep" role="group" aria-labelledby="rollClockTitle">
+<div class="split rollClockHeading"><h3 id="rollClockTitle">Mốc giờ của ca</h3><button type="button" class="secondary" id="rollOvertime" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-11 11M12 6v6l3 2M18 15v7m-3.5-3.5h7"/></svg>Chấm tăng ca</button></div>
+<div id="rollTimeChoices"></div>
+</div>
+<div id="rollAction" class="split" role="group" aria-label="Thao tác điểm danh" hidden>
+<span>Thao tác</span>
+<div class="row"><button class="secondary" id="rollIn" aria-pressed="false">Check-in</button><button class="secondary" id="rollOut" aria-pressed="false">Check-out</button></div>
+</div>
+<input type="search" id="rollSearch" placeholder="Tìm theo tên hoặc mã nhân viên" aria-label="Tìm người điểm danh">
+<div class="split" id="rollTools"><b id="rollCount"></b><button id="rollSelectAll">Chọn tất cả</button></div>
+<div id="rollList"></div>
+<div class="split" id="rollFeedback"><span id="rollMsg" role="status"></span><button id="rollUndo" hidden>Hoàn tác</button></div>
+<button class="primary" id="rollSave" disabled></button>
+</dialog>
+<script src="roll.js"></script>
+<dialog id="imagesDialog" aria-labelledby="imgTitle">
+<div class="split"><h2 id="imgTitle">Xuất ảnh chấm công</h2><button class="icon" id="imgClose" aria-label="Đóng">✕</button></div>
+<div id="imgScroll">
+<button class="secondary" id="meReport"></button>
+<div id="imgTypes"><button data-kind="both">Cả hai</button><button data-kind="regular">Công ngày</button><button data-kind="ot">Tăng ca</button></div>
+<div class="split"><b id="imgMonth"></b><div class="row"><button id="imgPrev" class="icon" aria-label="Tháng trước">‹</button><button id="imgNext" class="icon" aria-label="Tháng sau">›</button></div></div>
+<div id="imgGrid" class="grid"></div>
+<div class="split" id="imgTools"><button id="imgMarked">Thêm ngày có dữ liệu</button><button id="imgClear">Bỏ chọn hết</button></div>
+<p id="imgTip">Chạm từng ngày trên lịch để chọn hoặc bỏ chọn. Dấu chấm chỉ ngày có dữ liệu.</p>
+<details class="imgBatchPanel" id="imgRange">
+<summary>Chọn khoảng ngày</summary>
+<form id="imgRangeForm">
+<div class="row imgRangeDates">
+<label for="imgRangeStart">Từ ngày<input id="imgRangeStart" type="date" min="1900-01-01" required></label>
+<label for="imgRangeEnd">Đến ngày<input id="imgRangeEnd" type="date" min="1900-01-01" required></label>
+</div>
+<button class="secondary">Thêm ngày trong khoảng</button>
+</form>
+</details>
+<details class="imgBatchPanel" id="imgSelection" hidden>
+<summary id="imgSelectionLabel"></summary>
+<div id="imgSelectedDates" class="row"></div>
+</details>
+<p id="imgNote"></p>
+<div id="imgSample" hidden>
+<div class="split"><b id="imgCaption"></b><div class="row"><button class="icon" id="samplePrev" aria-label="Ảnh trước">‹</button><button class="icon" id="sampleNext" aria-label="Ảnh sau">›</button></div></div>
+<button id="imgZoom" aria-label="Phóng to bảng"><canvas id="imgCanvas"></canvas></button>
+</div>
+</div>
+<div id="imgBottom"><div class="split"><b id="imgCount"></b><button id="imgZip" hidden>Lưu ZIP</button></div>
+<button class="primary" id="imgSave">Lưu ảnh</button><p id="imgStatus" role="status"></p></div>
+</dialog>
+<dialog id="imgLarge"><div class="split"><b id="zoomTitle"></b><button class="icon" id="zoomClose" aria-label="Đóng ảnh">✕</button></div><div id="zoomScroll"></div></dialog>
+<script src="vendor/dist/jszip.min.js"></script>
+<dialog id="meDialog" aria-labelledby="meTitle"><form id="meForm">
+<div class="split"><h2 id="meTitle">Hồ sơ cá nhân</h2><button type="button" class="icon" id="meClose" aria-label="Đóng">✕</button></div>
+<div id="meFromTeam">
+<label for="mePick">Chọn từ danh sách đội</label>
+<select id="mePick"></select>
+</div>
+<label>Họ và tên<input id="meName" required autocomplete="name" maxlength="60" placeholder="Nhập họ tên của bạn"></label>
+<label>Mã số nhân viên<input id="meCode" maxlength="24" autocomplete="off" placeholder="Nhập mã nhân viên"></label>
+<label>Số điện thoại<input type="tel" id="mePhone" maxlength="25" autocomplete="tel" placeholder="Nhập số điện thoại"></label>
+<div id="meMatch" role="status"></div>
+<p>Hồ sơ này dùng cho sổ cá nhân và ảnh bảng công trên máy. Lưu hồ sơ không thay đổi danh sách nhân sự.</p>
+<div class="row"><button type="button" class="secondary" id="meCancel">Hủy</button><button class="primary">Lưu hồ sơ</button></div>
+</form></dialog>
+<script src="personal-profile.js"></script>
+<script src="image-report.js"></script>
+<dialog id="reconcile" aria-labelledby="reconcileTitle">
+<div class="split"><h2 id="reconcileTitle">Đối chiếu công</h2><button class="icon" id="reconcileClose" aria-label="Đóng">✕</button></div>
+<p id="reconcilePeriod"></p>
+<div class="row" id="reconcileScopes" role="group" aria-label="Kỳ đối chiếu">
+<button class="secondary" data-scope="0">Lần 1</button><button class="secondary" data-scope="1">Lần 2</button><button class="secondary" data-scope="2">Cả tháng</button>
+</div>
+<p id="reconcileDates"></p>
+<label for="hrTotal">Tổng công nhân sự báo</label>
+<input id="hrTotal" inputmode="decimal" placeholder="Ví dụ 7 hoặc 7,500">
+<div id="reconcileSummary" aria-live="polite"></div>
+<div class="row" id="reconcileImport">
+<button class="secondary" id="reconcileExcel">Nhập Excel</button>
+<button class="secondary" id="reconcilePhoto">Đọc ảnh</button>
+</div>
+<input id="reconcileExcelFile" type="file" accept=".xlsx" hidden>
+<input id="reconcilePhotoFile" type="file" accept="image/*" hidden>
+<p id="reconcileStatus" role="status"></p>
+<label class="row"><input id="reconcileOnlyDiff" type="checkbox">Chỉ hiện ngày lệch hoặc thiếu</label>
+<div class="reconcileTable"><table>
+<thead><tr><th scope="col">Ngày</th><th scope="col">Sổ app</th><th scope="col">Nhân sự</th><th scope="col">Kết quả</th></tr></thead>
+<tbody id="reconcileRows"></tbody>
+</table></div>
+<p>Ô trống là chưa có dữ liệu. Nhập 0 nếu nhân sự ghi 0 công. Lệch tính bằng công nhân sự trừ công trong app.</p>
+<button class="primary" id="reconcileSave">Lưu đối chiếu</button>
+</dialog>
+<script src="reconcile.js"></script>
+<script src="back-navigation.js"></script>
+<dialog id="production" aria-labelledby="productionTitle">
+<div class="split"><h2 id="productionTitle">Tính sản lượng</h2><button type="button" class="icon" id="productionClose" aria-label="Đóng">✕</button></div>
+<div class="split productionToolbar"><span id="productionTeam"></span><button type="button" id="productionAdd" class="secondary">＋ Thêm công việc</button></div>
+<div id="productionList"></div>
+<p id="productionEmpty" hidden>Thêm công việc và đơn giá để bắt đầu tính tiền.</p>
+<div class="split productionTotal"><span>Tổng tiền</span><strong id="productionTotal" role="status"></strong></div>
+</dialog>
+<dialog id="productionEditor" aria-labelledby="productionEditorTitle">
+<form id="productionForm">
+<div class="split"><h2 id="productionEditorTitle"></h2><button type="button" class="icon" id="productionCancel" aria-label="Đóng">✕</button></div>
+<label>Tên công việc<input id="productionName" maxlength="80" placeholder="Ví dụ Giàn giáo" required></label>
+<div class="row"><label>Đơn vị<input id="productionUnit" maxlength="20" placeholder="m², cây, bộ…" required></label>
+<label>Đơn giá (đ)<input id="productionRate" inputmode="numeric" maxlength="15" placeholder="14.000" required></label></div>
+<p id="productionError" role="status" hidden></p>
+<div class="row"><button type="button" class="remove" id="productionDelete" hidden>Xóa</button><button class="primary">Lưu công việc</button></div>
+</form>
+</dialog>
+<script src="production.js"></script>
+</html>

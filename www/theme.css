@@ -1,0 +1,313 @@
+:root{
+  --ink:#1c2954;
+  --canvas:#f5f7fc;
+  --card:#ffffff;
+  --line:#dce3f0;
+  --soft:#ecf1fb;
+  --selected:#d9effb;
+  --muted:#54627c;
+  --accent:#23478a;
+  --warn:#884909;
+  --warm:#fff1d8;
+  --danger:#ab3927;
+  --leave:#e8ddff;
+  --purple:#63399a;
+  --rest:#e9eae8;
+  --gray:#606760;
+  --partial:#dde8ff;
+  --blue:#385593;
+  --primary:#273670;
+}
+:root[data-theme=dark]{
+  --ink:#f3f6ff;
+  --canvas:#101831;
+  --card:#192547;
+  --line:#344568;
+  --soft:#24345c;
+  --selected:#315478;
+  --muted:#b8c6e1;
+  --accent:#83dafa;
+  --warn:#ffca7c;
+  --warm:#493625;
+  --danger:#ff9c9c;
+  --leave:#47376b;
+  --purple:#e0cbff;
+  --rest:#37435b;
+  --gray:#dae0ef;
+  --partial:#324982;
+  --blue:#c1dcff;
+  --primary:#385bb4;
+}
+:root{color-scheme:light;--mast:#fff}
+:root[data-theme=dark]{color-scheme:dark;--mast:#273670}
+main{padding-top:0}
+header{margin:0 -16px 14px;padding:6px 18px;background:var(--mast);border-bottom:1px solid var(--line)}
+#brand img{display:block;width:112px;height:auto;pointer-events:none}
+:root:not([data-theme=dark]) .nightLogo,[data-theme=dark] .dayLogo{display:none!important}
+header .icon{height:42px;width:42px;border-radius:50%}
+[data-theme=dark] header .icon{background:#364784;border-color:#526498}
+[data-theme=dark] .hero{background-color:#273670;background-image:url(night.svg);color:white}
+[data-theme=dark] #status{background:#192547dd}
+dialog,textarea,input,select{background:var(--card);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+[data-theme=dark] nav button[aria-pressed=true],[data-theme=dark] .albumFilters button[aria-pressed=true]{background:#374f8b;color:white}
+[data-theme=dark] .grid button:disabled{color:#8795b2}
+[data-theme=dark] #slots .selected{color:white}
+[data-theme=dark] .full.today{box-shadow:inset 0 0 0 2px #89e2ff}
+#toast{z-index:3}
+@media(min-width:540px){header{margin:0 -24px 18px;border-radius:22px}}
+
+#themeSwitch{position:relative;display:block;width:62px;height:44px;background:none;border:0;padding:0;border-radius:24px}
+#themeSwitch:before{content:"";position:absolute;inset:5px 0;border-radius:24px;background:#d8e3f7;box-shadow:inset 0 1px 3px #11225025}
+#themeSwitch span{display:grid;place-items:center;position:absolute;left:4px;top:9px;width:26px;height:26px;border-radius:50%;background:white;box-shadow:0 2px 5px #13214b35}
+#themeSwitch svg{grid-area:1/1;width:19px;height:19px;fill:none;stroke:#b85c00;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#themeSwitch svg:last-child{stroke:#273670;opacity:0;transform:rotate(-60deg)}
+[data-theme=dark] #themeSwitch:before{background:#71ccf2}
+[data-theme=dark] #themeSwitch span{transform:translateX(28px)}
+[data-theme=dark] #themeSwitch svg:first-child{opacity:0;transform:rotate(60deg)}
+[data-theme=dark] #themeSwitch svg:last-child{opacity:1;transform:none}
+#cardImages{display:flex;gap:10px;color:var(--muted);margin:10px 0}
+#cardImages button{flex:1;min-width:0;background:var(--soft);color:var(--accent);padding:7px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+#cardImages img{width:100%;aspect-ratio:1.6;object-fit:contain;border-radius:6px}
+#cardViewer{width:min(96vw,860px)}
+#cardFull{display:block;width:100%;max-height:76dvh;object-fit:contain;margin-top:12px}
+#idSummary #idData>div{padding-block:7px}
+.readPhone,.readMoney{cursor:pointer;overflow-wrap:anywhere;user-select:text}.readMoney:active,.readPhone:active{opacity:.7}
+#fundEmpty{font-size:15px;font-weight:600;margin:18px 0 10px}
+.fundTile{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px 16px 16px;margin:0 0 12px;color:var(--ink);font-weight:400;font-size:13px}
+.fundTile .split{flex-wrap:wrap;gap:5px}
+.fundTile .split:first-child{font-size:17px;flex-wrap:nowrap}
+.fundTile b,#roundHeading{overflow-wrap:anywhere}
+.fundArrow{font:26px/1 Arial;color:var(--accent)}
+.fundMeta{color:var(--muted);display:block;margin-top:4px;line-height:1.45}
+.fundTile progress{display:block;appearance:none;border:0;width:100%;height:7px;margin:14px 0 9px;border-radius:9px;overflow:hidden}
+.fundTile progress::-webkit-progress-bar{background:var(--soft)}
+.fundTile progress::-webkit-progress-value{background:var(--accent);border-radius:9px}
+#ledger #roundHeading{font-size:21px;margin:15px 0 6px}
+#allFunds{padding-left:0;color:var(--accent)}
+#editRound{flex:none}
+#fundPNG{gap:6px}
+.idImageSide{flex:1;min-width:0}
+#idImages .idImageSide button{width:100%}
+#idImages .zoomCard{min-height:38px;margin-top:6px;border:none}
+#idImages .zoomCard::before{content:none}
+#cardZoom{justify-content:center;margin:10px 0}
+#cardZoom button{background:var(--soft);min-width:44px}
+#zoomLevel{min-width:54px;text-align:center}
+#cardViewport{overflow:auto;max-height:62dvh;border-radius:8px;background:var(--soft)}
+#cardViewport #cardFull{margin:0;max-width:none;max-height:none;height:auto}
+.staffEntry .person .needs{white-space:normal;overflow-wrap:anywhere}
+
+#openReconcile{margin-top:14px;width:100%;color:var(--accent)}
+#reconcile{max-height:90dvh}
+#reconcilePeriod,#reconcileDates,#reconcileStatus,#reconcile>p:last-of-type{color:var(--muted)}
+#reconcileScopes button,#reconcileImport button{flex:1;padding:0 8px}
+#reconcileScopes button[aria-pressed=true]{background:var(--primary);color:white}
+#reconcileSummary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--soft);padding:12px;border-radius:13px;margin:0 0 12px;font-size:14px}
+#reconcileSummary span,#reconcileSummary small{grid-column:1/-1;text-align:left;margin:0}
+#reconcileStatus:empty{display:none}
+#reconcile label:has(input){margin:12px 0}
+#reconcileOnlyDiff{width:18px;height:18px;margin:0}
+.reconcileTable{max-height:38dvh;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.reconcileTable table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.reconcileTable thead{position:sticky;top:0;background:var(--soft)}
+.reconcileTable th,.reconcileTable td{text-align:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.reconcileTable input{width:100%;min-width:44px;max-width:82px;margin:0 auto;text-align:center;padding:6px 3px}
+.reconcileTable input[aria-invalid=true]{border-color:var(--danger)}
+#reconcileSave{width:100%}
+#teamSwitcher{display:flex;width:100%;justify-content:space-between;padding:9px 13px;margin:0 0 14px;text-align:left;color:var(--accent)}
+#teamSwitcher span:first-child{min-width:0;font-size:12px}
+#currentTeamName{display:block;font-size:16px;color:var(--ink);overflow-wrap:anywhere}
+#manageTeams{max-height:86dvh;overflow:auto}
+#teamOptions{margin:10px 0}
+.teamOption{border-bottom:1px solid var(--line);gap:8px;padding:5px 0}
+.teamOption .secondary{flex:none;font-size:12px;padding:0 9px}
+.teamPick{justify-content:flex-start;flex-wrap:wrap;text-align:left;overflow-wrap:anywhere;flex:1;min-width:0}
+.teamPick small{display:inline-block;margin:0;color:var(--accent);font-size:11px}
+#teamEditor{margin-top:14px}
+#teamManageStatus:empty{display:none}
+
+.teamOptionActions{flex:none;gap:6px}
+.teamOption .selectTeam{background:var(--primary);color:white}
+.staffTeamName{color:var(--accent);font-weight:600}
+
+[data-list-filtered]{display:none!important}
+.listTools{margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px}
+.listTools>summary{cursor:pointer;color:var(--accent);padding:8px 10px;font-weight:600}
+.listToolFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 9px 9px}
+.listToolFields select,.listToolFields input{margin:0;width:100%;padding:7px;font:inherit;min-width:0;border:1px solid var(--line);border-radius:8px}
+.listToolFields input,.listToolFields .split{grid-column:1/-1}
+.listToolFields .secondary{min-height:32px;padding:4px 8px}
+.listToolCount{color:var(--muted)}
+#roll .listTools,#staffCopy .listTools{flex:none}
+#directory .listTools{margin:6px 0 8px}
+.contactActions{flex:none;gap:6px}
+.contactActions .icon{width:38px;min-height:38px;background:var(--soft);color:var(--accent)}
+.contactActions svg{width:18px;height:18px}
+#workStatusToggle,#homeStatusToggle{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}
+#workStatusToggle::-webkit-details-marker,#homeStatusToggle::-webkit-details-marker{display:none}
+#workStatusToggle strong{font-size:17px}
+#statusCounts{display:block;margin:3px 0 0;text-align:left;color:var(--muted);font-size:12px}
+.statusDisclosureIcon{flex:none;display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:var(--soft);color:var(--accent);font-size:20px;line-height:1}
+#workStatusDisclosure[open] .statusDisclosureIcon,#homeStatusList[open] .statusDisclosureIcon{transform:rotate(180deg)}
+#workStatusBody{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+#statusOpenDay{padding:0 8px;font-size:13px;text-align:center}
+#statusEmpty{color:var(--muted);margin:10px 0}
+.statusTable table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.statusTable th,.statusTable td{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.statusTable td{white-space:nowrap}
+.statusTable thead th{color:var(--muted);font-size:12px}
+.statusTable tbody small{margin:0;text-align:left;font-weight:400}
+.statusPill{display:table;margin-top:4px;padding:3px 6px;border-radius:7px;background:var(--soft);color:var(--ink);font-size:11px;font-weight:600}
+.statusWorking{background:var(--selected);color:var(--accent)}
+#crewAbsentToggle{gap:12px;margin:8px 0 10px;padding:8px 10px;border-radius:10px;background:var(--soft);color:var(--ink);cursor:pointer}
+#crewShowAbsent{appearance:none;flex:none;width:42px;height:26px;margin:0;padding:3px;border:1px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer}
+#crewShowAbsent:checked{background:var(--primary)}
+#crewShowAbsent::before{content:'';display:block;width:18px;height:18px;border-radius:50%;background:var(--muted)}
+#crewShowAbsent:checked::before{transform:translateX(16px);background:white}
+#crewRosterEmpty{color:var(--muted)}
+.imgBatchPanel{margin:8px 0;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:0 10px}
+.imgBatchPanel summary{padding:9px 0;cursor:pointer;color:var(--accent);font-weight:600;font-size:13px}
+#imgRangeForm,.imgBatchPanel .row{padding-bottom:9px}
+.imgRangeDates label{flex:1;min-width:0;font-size:13px}
+.imgRangeDates input{margin:3px 0 0;padding:7px 5px;width:100%;font-size:13px}
+#imgSelectedDates{flex-wrap:wrap;gap:5px}
+#imgSelectedDates button{min-height:32px;padding:4px 8px;font-size:12px}
+
+#roster .person{min-height:48px;gap:8px;padding:7px 0}
+.crewMemberBody{flex:1;min-width:0}
+.crewMemberPrimary,.crewMemberDetails{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;line-height:1.3}
+#roster .crewMemberPrimary b{flex:0 1 auto;min-width:0;font-size:14px}
+.crewMemberCode{font-size:11px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.crewMemberDetails{margin-top:3px;color:var(--muted);font-size:12px;font-weight:400}
+.crewMemberDetails span{min-width:0;overflow-wrap:anywhere}
+.crewMemberDetails span+span::before{content:'·';margin-right:6px}
+.crewMemberTime{white-space:nowrap;font-variant-numeric:tabular-nums}
+#roster em{flex:none;font-size:12px;padding:5px 7px;border-radius:7px}
+#dailyOT{margin:10px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+#dailyOT summary{display:flex;align-items:center;gap:7px;min-height:42px;padding:7px 10px;cursor:pointer;list-style:none}
+#dailyOT summary::-webkit-details-marker{display:none}
+#dailyOTSummary{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}
+.dailyOTArrow{font-size:20px;line-height:1;color:var(--accent)}
+#dailyOT[open] .dailyOTArrow{transform:rotate(180deg)}
+#dailyOT>#overtime{margin:0;padding:0 10px 10px;border:0;border-radius:0;background:none;box-shadow:none}
+#dailyOT #addOT{margin-left:auto;background:var(--card)}
+.personalFold{margin-top:14px;border:1px solid var(--line);border-radius:19px;background:var(--card)}
+.personalFold>summary{display:flex;align-items:center;gap:8px;min-height:50px;padding:10px 12px;cursor:pointer;list-style:none}
+.personalFold>summary::-webkit-details-marker{display:none}
+.personalFold>summary span:first-of-type{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}
+.personalFold[open]>summary .dailyOTArrow{transform:rotate(180deg)}
+.personalFold>article{margin:0;padding:0 12px 12px;border:0;border-radius:0;background:none;box-shadow:none}
+#personalOTFold #addOT,#personalClosingFold #switchCycle{margin-left:auto}
+#personalOTForm label{display:block;min-width:0}
+#personalOTForm>.row{align-items:flex-start}
+#personalOTSave{width:100%}
+#personalOTInfo:empty{display:none}
+#fundRosterTools{gap:8px;margin-bottom:8px}
+#fundRosterTools #rate{margin:0}
+#fundRosterTools #include{flex:none;padding:0 8px}
+.fundPerson{gap:6px;min-height:44px;border-top:1px solid var(--line)}
+.fundPerson>.check{min-width:0;border:0;margin:0;padding:7px 0}
+.fundPerson>.check span{overflow-wrap:anywhere}
+#contributors .fundPerson>b{margin:0;flex:none;font-size:12px}
+.fundPerson .fundRemovePerson{color:var(--danger);flex:none;width:32px;min-height:34px;font-size:20px}
+#fundKeptPayments{margin:12px 0;padding:10px;border-radius:10px;background:var(--soft);font-size:13px}
+#fundKeptPayments .split{gap:8px;margin-top:8px}
+#fundAddPeople{max-height:42dvh;overflow:auto}
+#fundCreatePeople{max-height:32dvh;overflow:auto;padding-inline:6px}
+#fundRosterMode{width:100%;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:9px}
+#fundOwnerHint{margin:5px 0;color:var(--muted);font-size:12px}
+.fundRoundHeading{gap:8px;flex-wrap:wrap}
+#deleteRound{color:var(--danger)}
+.fundTeamLabel{min-width:0;margin:0;color:var(--muted);text-align:left;overflow-wrap:anywhere}
+#fundAddSave,#fundRemovePayment{margin:10px 0;width:100%}
+#fundRemovePayment{border:1px solid var(--line);border-radius:10px}
+#fundRemovePayment .check{margin:0;padding:7px 0}
+#fundRemovePayment input{width:18px;margin:0}
+#fundRemoveSave{background:var(--danger)!important;color:#111}
+.teamOTDot{background:#ed882e;border-radius:50%;width:6px;height:6px;vertical-align:middle}
+.crewMemberOT{display:block;margin-top:3px;color:var(--accent);font-size:11px;font-weight:600}
+#roster .crewOTBadge{background:var(--warm);color:var(--warn)}
+#rollList b .crewMemberOT{text-align:left;margin-top:3px}
+
+#todayHome{padding:0 14px 5px}
+.homeHeader{margin:0 -14px 7px;padding:13px 14px 10px;background:var(--soft)}
+.homeHeader .split,.homeWorker .split{gap:8px}
+#homeDate,.homeMissingPhone{color:var(--muted);font-size:12px}
+.homeActions{margin-top:8px;flex-wrap:wrap}
+#homeStatusCounts{display:flex;flex-wrap:wrap;gap:3px 10px;margin:0;font-size:13px;font-weight:600}
+#homeStatusCounts span{white-space:nowrap}
+#homeStatusCounts strong{font-size:21px;line-height:1;margin-right:2px;font-variant-numeric:tabular-nums}
+#homeAttendance{background:var(--card);border:1px solid var(--line);padding:0 8px;font-size:12px}
+#homeStatusToggle{min-height:44px;padding:4px 0}
+.homeWorker{border-top:1px solid var(--line);padding:9px 0}
+.homeWorkerName{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0;overflow-wrap:anywhere}
+.homeWorkerName span,.homeWorkerTime{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.homeWorkerAttendance{display:block;min-height:30px;max-width:100%;text-align:left;color:var(--accent);font-weight:700;border-radius:5px;overflow-wrap:anywhere}
+#roll[data-person] :is(#rollLinks,#rollSearch,#rollTools,#rollOvertime){display:none}
+.rollClockHeading{gap:8px;margin-bottom:6px}
+#rollOvertime{padding:0 9px;font-size:12px;min-height:36px;color:var(--accent)}
+#roll[data-person] #rollList label{cursor:default}
+.homeWorkerTime{margin-top:4px;flex-wrap:wrap}
+.homeWorkerTop .statusPill{flex:none;margin-top:0}
+.homeWorkerBottom{min-height:36px;margin-top:3px}
+.homeWorkerBottom .number{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.homeWorkerBottom .number{overflow-wrap:anywhere}
+.homeWorkerBottom button.secondary{font-size:12px;padding:0 8px}
+#homeEmpty{margin:8px 0 12px;color:var(--muted)}
+
+.homeShortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+.homeShortcut{justify-content:flex-start;gap:8px;min-width:0;padding:8px;border:1px solid var(--line);background:var(--soft);text-align:left;color:var(--muted);font-size:11px}
+.homeShortcut svg{flex:none;width:20px;height:20px;color:var(--accent)}
+.homeShortcut span{min-width:0;overflow-wrap:anywhere}
+.homeShortcut strong{display:block;margin-top:3px;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+#overtimeWheel{max-height:91dvh;overflow:auto}
+#wheelTeamDate{margin:5px 0 8px;color:var(--muted)}
+#wheelRanks{flex-wrap:wrap;gap:5px}
+#wheelRanks button{min-height:34px;padding:4px 8px;font-size:12px}
+#wheelRanks button[aria-pressed=true]{background:var(--primary);color:white}
+.wheelExclude{margin:9px 0;font-size:13px}
+.wheelExclude input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--primary)}
+.wheelHistoryControls input{width:6em;margin:0;padding:7px 8px;font-variant-numeric:tabular-nums}
+.wheelHistoryControls .row{font-size:13px;color:var(--muted)}
+.wheelDisclosure{margin-top:7px;border:1px solid var(--line);border-radius:9px}
+.wheelDisclosure>summary{cursor:pointer;padding:7px 9px;color:var(--accent);font-size:13px;font-weight:600}
+#wheelPeople,#wheelHistory,#wheelUncheckedPeople{max-height:220px;overflow:auto;padding:0 8px}
+#wheelPeople .check{gap:6px;padding:6px 0;font-size:13px}
+#wheelPeople small,.wheelHistoryRow small{margin:0;text-align:right;font-size:11px;line-height:1.3}
+.wheelHistoryRow{gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+#wheelStage{position:relative;width:min(100%,264px);aspect-ratio:1;margin:13px auto 4px;display:grid;place-items:center}
+#wheelCanvas{display:block;width:100%;height:auto;border:4px solid var(--line);border-radius:50%;background:var(--soft)}
+.wheelPointer{position:absolute;top:-2px;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top:19px solid #ffc76a;z-index:1;filter:drop-shadow(0 1px 2px #111)}
+.wheelHub{position:absolute;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid #ffc76a;background:#17213b;color:#ffc76a;font-size:22px}
+#wheelResult{margin:3px 0 6px;min-height:24px;text-align:center;color:var(--accent);font-weight:700}
+.wheelActions button{min-height:42px}
+#wheelWinners{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:9px}
+#wheelWinnersTitle{margin:0 0 4px;font-size:15px}
+.wheelPersonRow{gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
+.wheelPersonRow span{min-width:0;overflow-wrap:anywhere}
+.wheelPersonRow button{flex:none;min-height:36px;padding:4px 9px;font-size:13px}
+#wheelAssign{width:100%;margin-top:6px}
+#wheelOvertimeEnd,#otSharedEnd{margin-bottom:8px}
+#otFinishGroup{width:100%;color:var(--accent)}
+#otGroupStatus{margin:5px 0;color:var(--warn)}
+#otGroupStatus:empty{display:none}
+.productionToolbar{gap:8px;margin:10px 0;color:var(--muted);font-size:13px}
+#productionTeam{min-width:0;overflow-wrap:anywhere}
+#productionAdd{flex:none;min-height:36px;padding:0 8px;color:var(--accent);font-size:13px}
+#productionList{max-height:52dvh;overflow:auto}
+.productionItem{padding:9px 4px;border-top:1px solid var(--line)}
+.productionItem .split{gap:8px}
+.productionItemTitle{min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.productionItemTitle span,.productionItemValues label{font-size:12px;color:var(--muted)}
+.productionItem button{flex:none;min-height:34px;padding:0 9px;font-size:12px}
+.productionItemValues{margin-top:8px;align-items:flex-end}
+.productionItemValues label{flex:0 1 112px}
+.productionItemValues input{margin:4px 0 0;padding:7px 8px}
+.productionSubtotal{padding-bottom:7px;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.productionTotal{gap:10px;margin-top:10px;padding:12px;border-radius:12px;background:var(--soft)}
+#productionTotal{color:var(--accent);text-align:right;overflow-wrap:anywhere}
+#productionError{color:var(--danger)}
+#productionForm h2,#productionForm .row label{min-width:0}
+@media(max-height:650px){#wheelStage{width:min(100%,210px)}}

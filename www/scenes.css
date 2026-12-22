@@ -1,0 +1,244 @@
+/* One photo sheet, read in two columns and three rows. */
+.scene {
+  --scene-x: 0%;
+  --scene-y: 0%;
+  --scene-ink: #101d39;
+  --scene-accent: #9bdcff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 76px;
+  padding: 13px 14px;
+  gap: 8px;
+  flex-wrap: wrap;
+  border: 1px solid #9cb4e645;
+  border-radius: 16px;
+  background: var(--scene-ink);
+  color: white;
+}
+.scene::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset-inline-end: 0;
+  top: 50%;
+  width: 100%;
+  min-width: 335px;
+  aspect-ratio: 2.25;
+  translate: 0 -50%;
+  background: url(crew-scenes.webp) var(--scene-x) var(--scene-y) / 200% 300%;
+  pointer-events: none;
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, var(--scene-ink), transparent 100%),
+    linear-gradient(0deg, #0006, #0002);
+  pointer-events: none;
+}
+.scene h2 {
+  font-weight: 760;
+  line-height: 1.15;
+}
+.scene h2::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 3px;
+  margin-bottom: 7px;
+  border-radius: 9px;
+  background: var(--scene-accent);
+}
+.sceneCrew { --scene-x: 100%; --scene-ink: #0d1d3d; }
+.sceneStaff { --scene-y: 50%; --scene-ink: #102e34; --scene-accent: #8cebd3; }
+.sceneNotes { --scene-x: 100%; --scene-y: 50%; --scene-ink: #392821; --scene-accent: #ffce8e; }
+.sceneFund { --scene-y: 100%; --scene-ink: #0b2c27; }
+.sceneContacts {
+  --scene-x: 100%;
+  --scene-y: 100%;
+  --scene-ink: #151e3d;
+  --scene-accent: #b4c7ff;
+  display: flex;
+  align-items: center;
+}
+.scene :is(.sceneButton, .crewExports button),
+.scene #homeAttendance,
+.scene #manageRanks {
+  min-height: 36px;
+  padding: 0 9px;
+  border: 1px solid #a6c8ef70;
+  border-radius: 9px;
+  background: #17243f;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.scene :is(button, [role="button"]):focus-visible {
+  outline-color: #bceaff;
+}
+#crewHeading.scene {
+  padding: 12px;
+  min-height: 76px;
+}
+#crewHeading.scene #imgOpen { background: #325995; }
+.sceneStaff { margin-bottom: 12px; }
+.sceneNotes { margin-bottom: 12px; }
+#balanceCard.scene {
+  min-height: 132px;
+  background: var(--scene-ink);
+}
+#balanceCard.scene strong {
+  max-width: 100%;
+  font-size: clamp(26px, 7vw, 35px);
+  letter-spacing: -.75px;
+}
+#balanceCard.scene .split {
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #0a251f;
+  color: #ecfff8;
+}
+.homeHeader.sceneHome {
+  --scene-ink: #0a1731;
+  --scene-accent: #f9be79;
+  min-height: 135px;
+  margin: 0 -14px 10px;
+  padding: 15px 14px;
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  align-content: space-between;
+}
+.sceneHome h2 {
+  font-size: clamp(19px, 5.2vw, 24px);
+  letter-spacing: -.6px;
+}
+.sceneHome .split { align-items: flex-end; }
+.sceneHome #homeDate {
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: #13243e;
+  color: #fff;
+  white-space: nowrap;
+}
+.sceneHome #homeStatusCounts {
+  color: #e9f3ff;
+}
+.sceneHome #homeStatusCounts strong {
+  letter-spacing: -.5px;
+  color: #fff;
+}
+.homeShortcut {
+  --shortcut-icon: #126456;
+  --shortcut-bg: #dff2eb;
+  min-height: 65px;
+  padding: 8px;
+  border-radius: 14px;
+  background: linear-gradient(125deg, var(--shortcut-bg), var(--card) 92%);
+}
+#homeWheelShortcut { --shortcut-icon: #875114; --shortcut-bg: #fff0d7; }
+[data-theme=dark] .homeShortcut { --shortcut-icon: #8cebd3; --shortcut-bg: #173d3f; }
+[data-theme=dark] #homeWheelShortcut { --shortcut-icon: #ffd294; --shortcut-bg: #493522; }
+#homeOvertimeShortcut,#homeProductionShortcut {
+  grid-column: 1 / -1;
+  min-height: 48px;
+  --shortcut-icon: var(--accent);
+  --shortcut-bg: var(--selected);
+}
+#homeOvertimeShortcut strong,#homeProductionShortcut strong { margin-top: 0; }
+.homeOvertimeArrow { margin-left: auto; font-size: 20px; color: var(--accent); }
+.homeShortcut svg {
+  width: 29px;
+  height: 29px;
+  padding: 5px;
+  border: 1px solid currentColor;
+  border-radius: 9px;
+  color: var(--shortcut-icon);
+}
+.homeShortcut strong { line-height: 1.16; }
+nav { border: 1px solid var(--line); }
+nav button[aria-pressed=true],
+#dock button[aria-current=page] { box-shadow: inset 0 0 0 1px var(--line); }
+#teamSwitcher { border: 1px solid var(--line); }
+#rollHome {
+  background: linear-gradient(105deg, var(--selected), var(--card) 80%);
+}
+#roll > .scene { margin-bottom: 8px; }
+#overtimeWheel #wheelStage::before {
+  position: absolute;
+  z-index: -1;
+  inset: -10px;
+  border-radius: 50%;
+  content: "";
+  background: radial-gradient(circle, transparent 56%, var(--warm) 74%, transparent 78%);
+}
+#wheelStage { isolation: isolate; }
+#wheelWinners { background: linear-gradient(115deg, var(--warm), var(--card) 74%); }
+
+/* Layered banners and controls use the same palette in both themes. */
+.scene::after {
+  background:
+    repeating-linear-gradient(116deg, transparent 0 9px, #ffffff0b 9px 10px) left / 28% 100% no-repeat,
+    linear-gradient(110deg, var(--scene-ink) 8%, transparent 90%),
+    linear-gradient(0deg, #0007, #0001);
+  box-shadow: inset 0 1px #ffffff24;
+}
+.scene h2::before {
+  width: 30px;
+  background: linear-gradient(110deg, var(--scene-accent) 65%, transparent 66% 75%, var(--scene-accent) 76%);
+  transform-origin: left;
+}
+header {
+  background:
+    linear-gradient(115deg, transparent 48%, #83dafa12 48% 55%, transparent 55% 57%, #83dafa0d 57% 72%, transparent 72%),
+    var(--mast);
+}
+nav button[aria-pressed=true], #dock button[aria-current=page], .primary, .sceneButton {
+  box-shadow: inset 0 1px #ffffff26, 0 3px 8px #0a17311c;
+}
+#teamSwitcher, #rollSummary, .staffPanel, .homeShortcut {
+  background-image: linear-gradient(115deg, #83dafa12, transparent 65%);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+#teamSwitcher > span:last-child {
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  flex:none;
+  border-radius:9px;
+  background:var(--card);
+}
+dialog[open] {
+  box-shadow: inset 0 0 0 1px var(--line), 0 16px 48px #050f284d;
+  background-image: linear-gradient(150deg, #83dafa12, transparent 130px);
+}
+dialog::backdrop { background: #060e24a8; }
+.staffPanel .row { flex-wrap:wrap; gap:4px; }
+.staffPanel .row button { font-size:12px; padding:0 7px; min-height:40px; }
+.staffPanel :is(.calendarLink,.restoreTeam) { color:var(--accent); }
+.staffPanel .leaveTeam { color:var(--danger); border:1px solid currentColor; }
+#rollOvertime {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:40px;
+  color:var(--warn);
+  background:var(--warm);
+  box-shadow: inset 0 0 0 1px #efad524d;
+}
+#rollOvertime svg {
+  width:18px;
+  height:18px;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  fill:none;
+}
+#rollTimeChoices button[aria-pressed=true], #rollList label:has(:checked) {
+  box-shadow: inset 0 -2px var(--accent);
+}
