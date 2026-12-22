@@ -2,7 +2,7 @@
  const dialog=$('overtimeWheel'),canvas=$('wheelCanvas'),spin=$('wheelSpin'),assign=$('wheelAssign')
  const endInput=$('wheelOvertimeEnd')
  const recent=$('wheelExcludeRecent'),period=$('wheelHistoryDays'),result=$('wheelResult')
- const colors=['#344b9c','#17677c','#8d404c','#646096','#536732','#98512a']
+ const colors=['#704c24','#3d5148','#614153','#3d505e','#565931','#765247']
  const checkedIn=new Set(),added=new Set(),winners=new Map()
  let day='',people=[],rankFilter=new Set(),included=new Set(),pool=[],busy=false,rotation=0,historyDays=7
  const rankOf=p=>p.rank||'Chưa rõ bậc'
@@ -120,7 +120,7 @@
   ctx.clearRect(0,0,640,640)
   const n=pool.length
   if(!n){
-   ctx.fillStyle='#344766'
+   ctx.fillStyle='#34393d'
    ctx.beginPath();ctx.arc(c,c,r,0,Math.PI*2);ctx.fill()
    ctx.fillStyle='#fff';ctx.font='bold 23px Arial';ctx.textAlign='center'
    ctx.fillText('Chưa chọn người',c,c+60)
@@ -131,7 +131,7 @@
    const angle=-Math.PI/2+step*i
    ctx.fillStyle=colors[i%colors.length]
    ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,r,angle-step/2,angle+step/2);ctx.closePath();ctx.fill()
-   if(n>1){ctx.lineWidth=2;ctx.strokeStyle='#d9e4ff';ctx.stroke()}
+   if(n>1){ctx.lineWidth=2;ctx.strokeStyle='#e8d6b9';ctx.stroke()}
    const flip=Math.cos(angle)<0
    ctx.save();ctx.translate(c,c);ctx.rotate(angle+(flip?Math.PI:0))
    const font=Math.max(13,Math.min(29,360/n))

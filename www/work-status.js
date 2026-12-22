@@ -18,8 +18,14 @@ function renderWorkStatus(){
   const state=working?'Đang làm':end&&!start?'Thiếu giờ vào':record?.quickAttendance&&end?'Đã check-out':
    record?.mode===5?'Phép năm':record?.mode===1?'Nghỉ không công':record?.night?'Phân ca':
    !record?(ot?'Chỉ tăng ca':'Thiếu giờ vào'):'Đã ghi công'
-  const tr=element('tr',''),head=element('th',person.name)
+  const tr=element('tr',''),head=element('th','')
   head.scope='row'
+  if((start||end)&&!record?.night){
+   const editPunch=action(person.name,()=>openAttendanceCorrection(day,person.id),'workStatusEdit')
+   editPunch.setAttribute('aria-label','Sửa điểm danh cho '+memberLabel(person))
+   editPunch.setAttribute('aria-haspopup','dialog')
+   head.append(editPunch)
+  }else head.textContent=person.name
   if(person.code)head.append(element('small',person.code))
   head.append(element('span',state,'statusPill'+(working?' statusWorking':'')))
   if(ot)head.append(element('small',otCaption(ot,true),'crewMemberOT'))

@@ -26,7 +26,7 @@ function onDuty(day,id){return !!manualEntry(day,id)?.pending&&!nightCredits.has
 function read(day,id){
  const recorded=manualEntry(day,id)
  const shift=nightCredits.get((id||myWorker)+'@'+day)
- if(!shift)return recorded?.pending?null:recorded
+ if(!shift)return recorded?.pending||recorded?.attendanceNoteOnly?null:recorded
  return {mode:0,night:true,a:shift.start,b:'02:00',rank:shift.rank,note:'Phân ca từ '+formatDay(shift.day)}
 }
 let today=key(new Date()), month=today.slice(0,7), selected, mode, timer
@@ -167,7 +167,7 @@ function edit(day,id,attendance=false){
  const simple=attendance&&!r
  $('editor').classList.toggle('personalAttendance',simple)
  $('title').textContent=simple?'Điểm danh · '+formatDay(day):(id?memberLabel(members().find(p=>p.id===id))+' · ':'')+'Ngày '+day.split('-').reverse().join('/')
- $('note').value=r?.note||''
+ $('note').value=r?.note||manualEntry(day,id)?.note||''
  $('start').value=r?.a||'07:00'
  $('end').value=r?.b||'17:30'
  $('delete').hidden=!r

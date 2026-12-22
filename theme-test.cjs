@@ -7,6 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)})
  p.setDefaultTimeout(3000)
  await p.goto('http://127.0.0.1:3000')
+  assert.equal(await p.getAttribute('html','data-theme'),'dark')
  await p.emulateMedia({colorScheme:'dark'})
  await p.waitForSelector('#brand .nightLogo')
  for(const mode of ['dark','light']){

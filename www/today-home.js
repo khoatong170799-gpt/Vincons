@@ -8,7 +8,11 @@ function renderTodayHome(people){
  }).sort((a,b)=>Number(Boolean(a.end))-Number(Boolean(b.end)))
  const completed=attendance.filter(row=>row.end).length
  $('homeWorkingCount').replaceChildren(element('strong',attendance.length-completed),document.createTextNode(' đang làm'))
+ $('homePendingCount').replaceChildren(element('strong',people.length-attendance.length),document.createTextNode(' chưa vào'))
  $('homeCompletedCount').replaceChildren(element('strong',completed),document.createTextNode(' đã check-out'))
+ $('homeProgress').max=people.length||1
+ $('homeProgress').value=attendance.length
+ $('homeProgressCount').textContent=attendance.length+'/'+people.length
  $('homeEmpty').hidden=!!attendance.length
  list.replaceChildren(...attendance.map(({person,start,end})=>{
   const row=element('div','','homeWorker'),top=element('div','','split homeWorkerTop')

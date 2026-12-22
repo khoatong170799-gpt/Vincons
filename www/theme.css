@@ -1,70 +1,70 @@
+/* Shared surfaces and semantic states for the Điều hành ca interface. */
 :root{
-  --ink:#1c2954;
-  --canvas:#f5f7fc;
-  --card:#ffffff;
-  --line:#dce3f0;
-  --soft:#ecf1fb;
-  --selected:#d9effb;
-  --muted:#54627c;
-  --accent:#23478a;
-  --warn:#884909;
-  --warm:#fff1d8;
-  --danger:#ab3927;
-  --leave:#e8ddff;
-  --purple:#63399a;
-  --rest:#e9eae8;
-  --gray:#606760;
-  --partial:#dde8ff;
-  --blue:#385593;
-  --primary:#273670;
+  color-scheme:light;
+  --ink:#25241f;
+  --canvas:#f4f2ee;
+  --card:#fffdf8;
+  --line:#dbd5ca;
+  --soft:#ebe7df;
+  --selected:#f4e6cd;
+  --muted:#5e5a51;
+  --inactive:#767166;
+  --accent:#825012;
+  --warn:#75490f;
+  --warm:#f7e8ce;
+  --danger:#a02d37;
+  --on-danger:#fff;
+  --leave:#eae3ef;
+  --purple:#5b4070;
+  --rest:#eae7e1;
+  --gray:#5c554c;
+  --partial:#dcece4;
+  --blue:#245d45;
+  --primary:#825012;
+  --on-primary:#fff;
 }
 :root[data-theme=dark]{
-  --ink:#f3f6ff;
-  --canvas:#101831;
-  --card:#192547;
-  --line:#344568;
-  --soft:#24345c;
-  --selected:#315478;
-  --muted:#b8c6e1;
-  --accent:#83dafa;
-  --warn:#ffca7c;
-  --warm:#493625;
+  color-scheme:dark;
+  --ink:#eff0ea;
+  --canvas:#171a1e;
+  --card:#202429;
+  --line:#3b4147;
+  --soft:#292e34;
+  --selected:#332c23;
+  --muted:#aeb5ba;
+  --inactive:#949ba1;
+  --accent:#ffc067;
+  --warn:#f7c581;
+  --warm:#382e21;
   --danger:#ff9c9c;
-  --leave:#47376b;
-  --purple:#e0cbff;
-  --rest:#37435b;
-  --gray:#dae0ef;
-  --partial:#324982;
-  --blue:#c1dcff;
-  --primary:#385bb4;
+  --on-danger:#241013;
+  --leave:#3e3549;
+  --purple:#e5d1f2;
+  --rest:#31363b;
+  --gray:#c9cdd0;
+  --partial:#25382f;
+  --blue:#a5e9c5;
+  --primary:#ffc067;
+  --on-primary:#271805;
 }
-:root{color-scheme:light;--mast:#fff}
-:root[data-theme=dark]{color-scheme:dark;--mast:#273670}
 main{padding-top:0}
-header{margin:0 -16px 14px;padding:6px 18px;background:var(--mast);border-bottom:1px solid var(--line)}
-#brand img{display:block;width:112px;height:auto;pointer-events:none}
+header{margin:0 -16px 9px;padding:6px 16px;background:var(--canvas);border-bottom:1px solid var(--line)}
+#brand img{display:block;width:83px;height:46px;object-fit:contain;pointer-events:none}
 :root:not([data-theme=dark]) .nightLogo,[data-theme=dark] .dayLogo{display:none!important}
-header .icon{height:42px;width:42px;border-radius:50%}
-[data-theme=dark] header .icon{background:#364784;border-color:#526498}
-[data-theme=dark] .hero{background-color:#273670;background-image:url(night.svg);color:white}
-[data-theme=dark] #status{background:#192547dd}
+header .icon{height:44px;width:44px}
 dialog,textarea,input,select{background:var(--card);color:var(--ink)}
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 :focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-[data-theme=dark] nav button[aria-pressed=true],[data-theme=dark] .albumFilters button[aria-pressed=true]{background:#374f8b;color:white}
-[data-theme=dark] .grid button:disabled{color:#8795b2}
-[data-theme=dark] #slots .selected{color:white}
-[data-theme=dark] .full.today{box-shadow:inset 0 0 0 2px #89e2ff}
+::selection{background:var(--primary);color:var(--on-primary)}
 #toast{z-index:3}
-@media(min-width:540px){header{margin:0 -24px 18px;border-radius:22px}}
+@media(min-width:540px){header{margin-inline:-24px;padding-inline:24px}}
 
 #themeSwitch{position:relative;display:block;width:62px;height:44px;background:none;border:0;padding:0;border-radius:24px}
-#themeSwitch:before{content:"";position:absolute;inset:5px 0;border-radius:24px;background:#d8e3f7;box-shadow:inset 0 1px 3px #11225025}
-#themeSwitch span{display:grid;place-items:center;position:absolute;left:4px;top:9px;width:26px;height:26px;border-radius:50%;background:white;box-shadow:0 2px 5px #13214b35}
-#themeSwitch svg{grid-area:1/1;width:19px;height:19px;fill:none;stroke:#b85c00;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#themeSwitch svg:last-child{stroke:#273670;opacity:0;transform:rotate(-60deg)}
-[data-theme=dark] #themeSwitch:before{background:#71ccf2}
-[data-theme=dark] #themeSwitch span{transform:translateX(28px)}
+#themeSwitch:before{content:"";position:absolute;inset:6px 0;border-radius:24px;background:var(--soft);border:1px solid var(--line)}
+#themeSwitch span{display:grid;place-items:center;position:absolute;left:4px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--on-primary)}
+#themeSwitch svg{grid-area:1/1;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#themeSwitch svg:last-child{opacity:0;transform:rotate(-60deg)}
+[data-theme=dark] #themeSwitch span{transform:translateX(30px)}
 [data-theme=dark] #themeSwitch svg:first-child{opacity:0;transform:rotate(60deg)}
 [data-theme=dark] #themeSwitch svg:last-child{opacity:1;transform:none}
 #cardImages{display:flex;gap:10px;color:var(--muted);margin:10px 0}
@@ -103,7 +103,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 #reconcile{max-height:90dvh}
 #reconcilePeriod,#reconcileDates,#reconcileStatus,#reconcile>p:last-of-type{color:var(--muted)}
 #reconcileScopes button,#reconcileImport button{flex:1;padding:0 8px}
-#reconcileScopes button[aria-pressed=true]{background:var(--primary);color:white}
+#reconcileScopes button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
 #reconcileSummary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--soft);padding:12px;border-radius:13px;margin:0 0 12px;font-size:14px}
 #reconcileSummary span,#reconcileSummary small{grid-column:1/-1;text-align:left;margin:0}
 #reconcileStatus:empty{display:none}
@@ -129,7 +129,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 #teamManageStatus:empty{display:none}
 
 .teamOptionActions{flex:none;gap:6px}
-.teamOption .selectTeam{background:var(--primary);color:white}
+.teamOption .selectTeam{background:var(--primary);color:var(--on-primary)}
 .staffTeamName{color:var(--accent);font-weight:600}
 
 [data-list-filtered]{display:none!important}
@@ -165,7 +165,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 #crewShowAbsent{appearance:none;flex:none;width:42px;height:26px;margin:0;padding:3px;border:1px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer}
 #crewShowAbsent:checked{background:var(--primary)}
 #crewShowAbsent::before{content:'';display:block;width:18px;height:18px;border-radius:50%;background:var(--muted)}
-#crewShowAbsent:checked::before{transform:translateX(16px);background:white}
+#crewShowAbsent:checked::before{transform:translateX(16px);background:var(--on-primary)}
 #crewRosterEmpty{color:var(--muted)}
 .imgBatchPanel{margin:8px 0;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:0 10px}
 .imgBatchPanel summary{padding:9px 0;cursor:pointer;color:var(--accent);font-weight:600;font-size:13px}
@@ -225,22 +225,36 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 #fundRemovePayment{border:1px solid var(--line);border-radius:10px}
 #fundRemovePayment .check{margin:0;padding:7px 0}
 #fundRemovePayment input{width:18px;margin:0}
-#fundRemoveSave{background:var(--danger)!important;color:#111}
+#fundRemoveSave{background:var(--danger)!important;color:var(--on-danger)}
 .teamOTDot{background:#ed882e;border-radius:50%;width:6px;height:6px;vertical-align:middle}
 .crewMemberOT{display:block;margin-top:3px;color:var(--accent);font-size:11px;font-weight:600}
 #roster .crewOTBadge{background:var(--warm);color:var(--warn)}
 #rollList b .crewMemberOT{text-align:left;margin-top:3px}
 
-#todayHome{padding:0 14px 5px}
-.homeHeader{margin:0 -14px 7px;padding:13px 14px 10px;background:var(--soft)}
+#todayHome{padding:0 13px 8px;background:none;border:0;border-radius:0}
+.homeHeader{margin:0 0 10px}
 .homeHeader .split,.homeWorker .split{gap:8px}
-#homeDate,.homeMissingPhone{color:var(--muted);font-size:12px}
-.homeActions{margin-top:8px;flex-wrap:wrap}
-#homeStatusCounts{display:flex;flex-wrap:wrap;gap:3px 10px;margin:0;font-size:13px;font-weight:600}
-#homeStatusCounts span{white-space:nowrap}
-#homeStatusCounts strong{font-size:21px;line-height:1;margin-right:2px;font-variant-numeric:tabular-nums}
-#homeAttendance{background:var(--card);border:1px solid var(--line);padding:0 8px;font-size:12px}
+.homeHeading{align-items:flex-end;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+#todayHomeTitle{font:700 43px/1 "Barlow Condensed","Be Vietnam Pro",sans-serif;letter-spacing:.005em}
+#homeDate,.homeMissingPhone,#homeProgressCount{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+#homeDate{white-space:nowrap}
+#homeStatusCounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 10px;border-bottom:1px solid var(--line)}
+#homeStatusCounts span{min-width:0;padding:9px 6px 8px 0;font-size:11px;color:var(--muted)}
+#homeStatusCounts span+span{padding-left:9px;border-left:1px solid var(--line)}
+#homeStatusCounts strong{display:block;color:var(--ink);font:700 34px/1 "Barlow Condensed","Be Vietnam Pro",sans-serif;font-variant-numeric:tabular-nums}
+#homeWorkingCount strong{color:var(--accent)}
+#homeProgress{height:5px;margin:6px 0 10px}
+#homeAttendanceActions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+#homeAttendance{color:var(--accent);border:1px solid var(--line);padding:0 7px;min-height:44px;font-size:11px}
 #homeStatusToggle{min-height:44px;padding:4px 0}
+.homeHeader #rollHome{margin:0;min-height:44px;padding:5px 8px;background:var(--primary);border:0;border-radius:7px;color:var(--on-primary);gap:6px}
+.homeHeader #rollHome svg{width:20px;height:20px;padding:0;border:0;background:none;color:inherit}
+.homeHeader #rollHome small{display:none}
+.homeHeader #rollHome strong{font-size:20px}
+@media(max-width:355px){
+  #todayHomeTitle{font-size:35px}
+  #todayHome{padding-inline:6px}
+}
 .homeWorker{border-top:1px solid var(--line);padding:9px 0}
 .homeWorkerName{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0;overflow-wrap:anywhere}
 .homeWorkerName span,.homeWorkerTime{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
@@ -266,7 +280,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 #wheelTeamDate{margin:5px 0 8px;color:var(--muted)}
 #wheelRanks{flex-wrap:wrap;gap:5px}
 #wheelRanks button{min-height:34px;padding:4px 8px;font-size:12px}
-#wheelRanks button[aria-pressed=true]{background:var(--primary);color:white}
+#wheelRanks button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
 .wheelExclude{margin:9px 0;font-size:13px}
 .wheelExclude input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--primary)}
 .wheelHistoryControls input{width:6em;margin:0;padding:7px 8px;font-variant-numeric:tabular-nums}
@@ -279,8 +293,8 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .wheelHistoryRow{gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
 #wheelStage{position:relative;width:min(100%,264px);aspect-ratio:1;margin:13px auto 4px;display:grid;place-items:center}
 #wheelCanvas{display:block;width:100%;height:auto;border:4px solid var(--line);border-radius:50%;background:var(--soft)}
-.wheelPointer{position:absolute;top:-2px;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top:19px solid #ffc76a;z-index:1;filter:drop-shadow(0 1px 2px #111)}
-.wheelHub{position:absolute;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid #ffc76a;background:#17213b;color:#ffc76a;font-size:22px}
+.wheelPointer{position:absolute;top:-2px;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top:19px solid var(--accent);z-index:1;filter:drop-shadow(0 1px 2px #111)}
+.wheelHub{position:absolute;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-size:22px}
 #wheelResult{margin:3px 0 6px;min-height:24px;text-align:center;color:var(--accent);font-weight:700}
 .wheelActions button{min-height:42px}
 #wheelWinners{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:9px}

@@ -167,10 +167,13 @@ function personRow(p,d,selfId){
   if(details.childElementCount)body.append(details)
   if(ot)body.append(element('span',otCaption(ot,true),'crewMemberOT'))
   btn.append(body)
-  const badge=working?'Đang làm':r?.night?'Phân ca':r?['1 công','Không công','½ sáng','½ chiều',hours(duration(r)),'Phép năm'][r.mode]:ot?'Chỉ tăng ca':'Nghỉ'
+  const badge=working?'Đang làm':r?.night?'Phân ca':end&&!start?'Thiếu giờ vào':r?['1 công','Không công','½ sáng','½ chiều',hours(duration(r)),'Phép năm'][r.mode]:ot?'Chỉ tăng ca':'Nghỉ'
   btn.append(element('em',badge,r?['full','off','half','half','odd','annual'][r.mode]:ot&&!working?'crewOTBadge':'blank'))
-  btn.onclick=()=>edit(d,p.id)
-  return listItem(btn,{name:p.name,code:p.code,hours:r?duration(r):0,state:working?'Đang làm':r?(r.mode===5?'Phép năm':r.mode===1?'Nghỉ không công':'Đã ghi công'):ot?'Chỉ tăng ca':'Chưa chấm'})
+  btn.onclick=()=>{
+   if((start||end)&&!r?.night&&openAttendanceCorrection(d,p.id))return
+   edit(d,p.id)
+  }
+  return listItem(btn,{name:p.name,code:p.code,hours:r?duration(r):0,state:working?'Đang làm':end&&!start&&!r?.night?'Thiếu giờ vào':r?(r.mode===5?'Phép năm':r.mode===1?'Nghỉ không công':'Đã ghi công'):ot?'Chỉ tăng ca':'Chưa chấm'})
  }
  btn.append(name)
  if(p.id===selfId)name.append(element('span','Bạn','meBadge'))

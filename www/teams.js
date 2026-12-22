@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(id===activeTeam){dialog.close();return}
   try{
    localStorage.setItem(selectedTeamKey,id)
-   // A fresh document also clears report caches, open drafts and pending check-in selections.
+   // Reload team-specific reports and restore any saved attendance selections for the new team.
    try{
     sessionStorage.setItem('vincons.switchTab',['home','crew','staff','fund','contacts'].includes(tab)?tab:'crew')
    }catch{}

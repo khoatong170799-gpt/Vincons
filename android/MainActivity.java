@@ -27,6 +27,7 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
         web=new WebView(this);
+        web.setBackgroundColor(0xff171a1e);
         setContentView(web);
         WebSettings settings=web.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -41,8 +42,9 @@ public class MainActivity extends Activity {
                 if(uri.toString().startsWith(ROOT)){
                     String path=uri.getPath().substring(1);
                     if(path.matches("[a-zA-Z0-9_./-]+")&&!path.contains("..")){
-                        String type=path.endsWith(".bin")?"application/octet-stream":path.endsWith(".js")?"application/javascript":path.endsWith(".css")?"text/css":path.endsWith(".svg")?"image/svg+xml":"text/html";
-                        try{return new WebResourceResponse(type,"UTF-8",getAssets().open(path));}
+                        boolean font=path.endsWith(".woff2"),photo=path.endsWith(".webp");
+                        String type=font?"font/woff2":photo?"image/webp":path.endsWith(".bin")?"application/octet-stream":path.endsWith(".js")?"application/javascript":path.endsWith(".css")?"text/css":path.endsWith(".svg")?"image/svg+xml":"text/html";
+                        try{return new WebResourceResponse(type,font||photo?null:"UTF-8",getAssets().open(path));}
                         catch(IOException ignored){}
                     }
                 }
